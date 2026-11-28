@@ -363,6 +363,15 @@
       setPat(b.getAttribute('data-p'));
     });
     [].forEach.call(root.querySelectorAll('.bgs-ar'), function (b) { b.addEventListener('click', function () { stop(); step(+b.getAttribute('data-d')); }); });
+    /* v61: masaustunde (fare) desen cipinin uzerine gelince degisir; dokunmatikte tiklama kalir */
+    var hvT = 0, fine = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+    q('.bgs-cl').addEventListener('mouseover', function (e) {
+      if (!fine || !fine.matches) return;
+      var b = e.target.closest('button[data-p]'); if (!b) return;
+      clearTimeout(hvT);
+      hvT = setTimeout(function () { stop(); setPat(b.getAttribute('data-p')); }, 90);
+    });
+    q('.bgs-cl').addEventListener('mouseleave', function () { clearTimeout(hvT); });
 
     /* otomatik gecis */
     try { new IntersectionObserver(function (es) { st.vis = es[0].isIntersecting; }).observe(root); } catch (e) {}
