@@ -43,7 +43,7 @@
   ].join('');
   var st = document.createElement('style'); st.id = 'bg-theme-css21'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
   var FAQ = [
-    ['Fiyat neye göre değişiyor?', 'Fiyat cihazın modeline göre değişir. Cihazını seçtiğinde net fiyatı görürsün. 2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim sepette uygulanır.'],
+    ['Fiyat neye göre değişiyor?', 'Fiyat cihazın modeline göre değişir. Cihazını seçtiğinde net fiyatı görürsün. '+(window.BG_YS?'15 Aralık\'a kadar tüm kaplamalarda %25, 3 ve üzeri kaplamada %30 indirim sepette uygulanır.':'2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim sepette uygulanır.')],
     ['Hangi ödeme yöntemleri var?', 'Kredi kartı ve banka kartıyla, ikas güvenli ödeme altyapısı üzerinden ödeme yapabilirsin.'],
     ['İade veya değişim yapabilir miyim?', 'Kaplamalar seçtiğin cihaza özel üretildiği için cayma hakkı kapsamında değildir. Ürün hatalı ya da hasarlı ulaşırsa fotoğrafıyla WhatsApp’tan bildir, inceleyip çözelim.'],
     ['Yanlış cihazı seçtim, ne yapmalıyım?', 'Siparişin üretime girmeden WhatsApp’tan yaz, cihaz bilgisini birlikte düzeltelim.']

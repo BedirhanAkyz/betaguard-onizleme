@@ -107,6 +107,11 @@
   function wording(){
     [].forEach.call(document.querySelectorAll('.rich-text'), function(el){
       if (el.children.length === 0 && FROM.test(el.textContent)) el.textContent = el.textContent.replace(FROM, '2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim');
+      if (window.BG_YS && el.children.length === 0) {
+        var tx = el.textContent;
+        if (/2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim/.test(tx)) el.textContent = tx.replace(/2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim/, 'Yıl sonu: tüm kaplamalarda %25, 3+ kaplamada %30');
+        else if (/kargo ücretsiz · Uygulama seti hediye/.test(tx) && !/Yıl sonu/.test(tx)) el.textContent = 'Yıl sonu: %25 indirim · 3+ kaplamada %30 · ' + tx;
+      }
     });
   }
 

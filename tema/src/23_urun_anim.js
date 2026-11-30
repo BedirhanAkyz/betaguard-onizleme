@@ -36,7 +36,7 @@
   function ensureBar(btn) {
     var bar = document.querySelector('.bga-bar'); if (bar) return bar;
     bar = document.createElement('div'); bar.className = 'bga-bar'; bar.setAttribute('aria-live', 'polite');
-    bar.innerHTML = '<div class="bga-msg"></div><div class="bga-tr"><i></i></div><div class="bga-st"><span>1 kaplama</span><span>2 · 250 ₺ indirim</span><span>3+ · 500 ₺ indirim</span></div>';
+    bar.innerHTML = '<div class="bga-msg"></div><div class="bga-tr"><i></i></div><div class="bga-st">' + (window.BG_YS ? '<span>1 · %25</span><span>2 · %25</span><span>3+ · %30</span>' : '<span>1 kaplama</span><span>2 · 250 ₺ indirim</span><span>3+ · 500 ₺ indirim</span>') + '</div>';
     var host = btn;
     for (var i = 0; i < 6 && host.parentElement; i++) { var cs = getComputedStyle(host.parentElement); if (/flex|grid/.test(cs.display) && !/column/.test(cs.flexDirection) && host.parentElement.children.length > 1) host = host.parentElement; else if (/inline/.test(cs.display)) host = host.parentElement; else break; }
     host.parentNode.insertBefore(bar, host.nextSibling); return bar;
@@ -44,7 +44,7 @@
   function showBar(btn, n) {
     var bar = ensureBar(btn), msg = bar.querySelector('.bga-msg'), fill = bar.querySelector('.bga-tr i'), sp = bar.querySelectorAll('.bga-st span');
     var k = Math.max(1, Math.min(3, n));
-    msg.innerHTML = k === 1 ? 'Sepete eklendi. <b>1 kaplama daha</b> ekle, <b>250 ₺ indirim</b> kazan.' : k === 2 ? '<b>250 ₺ indirim</b> açıldı. Bir tane daha ekle, indirim <b>500 ₺</b> olsun.' : '<b>500 ₺ set indirimi</b> açıldı.';
+    msg.innerHTML = window.BG_YS ? (k >= 3 ? '<b>%30 yıl sonu indirimi</b> açıldı.' : 'Sepete eklendi, <b>%25 indirim</b> uygulanıyor. ' + (k === 1 ? '<b>2 kaplama daha</b>' : '<b>1 kaplama daha</b>') + ' ekle, indirim <b>%30</b> olsun.') : k === 1 ? 'Sepete eklendi. <b>1 kaplama daha</b> ekle, <b>250 ₺ indirim</b> kazan.' : k === 2 ? '<b>250 ₺ indirim</b> açıldı. Bir tane daha ekle, indirim <b>500 ₺</b> olsun.' : '<b>500 ₺ set indirimi</b> açıldı.';
     [].forEach.call(sp, function (s, i) { s.classList.toggle('on', i < k); });
     if (RM) { fill.style.transition = 'none'; bar.style.transition = 'none'; }
     fill.style.width = '0%';

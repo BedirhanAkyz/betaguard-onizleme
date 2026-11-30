@@ -2,6 +2,9 @@
   if (window.__bgTheme) return; window.__bgTheme = 1;
   (function(){ var p = document.createElement('style'); p.id = 'bg-pre'; p.textContent = 'html{background:#0E0E0F!important}body{opacity:0!important}html.bg-ready body{opacity:1!important;transition:opacity .25s ease}'; (document.head || document.documentElement).appendChild(p); setTimeout(function(){ document.documentElement.classList.add('bg-ready'); }, 1000); })();
   var GOLD = '#C9A45C', WA = 'https://wa.me/905353211911';
+  /* v62: yil sonu kampanyasi 1-15 Aralik 2026 (TR saati); bu aralikta set indirimi yerine yuzde 25 / 3+ yuzde 30 */
+  window.BG_YS = (function(){ var t = Date.now(); return t >= 1796072400000 && t <= 1797368399000; })();
+  var YSD = window.BG_YS ? 'Yıl sonu: tüm kaplamalarda %25, 3+ kaplamada %30' : '2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim';
   /* v57: yazi tiplerini artik yukleyici (ikas script'i) sayfanin basinda istiyor; paket indirilip calisana kadar beklenirse
      yavas baglantida yazilar sayfa acildiktan saniyeler sonra degisiyordu (PageSpeed ana sayfa LCP 12 sn). Yukleyici yoksa burada eklenir. */
   if (!document.getElementById('bg-font')) {
@@ -79,7 +82,7 @@
     '';
   var INFO_HTML =
     '<div class="bg-info" data-bg="info">' +
-      '<div class="bg-disc">2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim · 2.000 ₺ üzeri kargo ücretsiz</div>' +
+      '<div class="bg-disc">' + YSD + ' · 2.000 ₺ üzeri kargo ücretsiz</div>' +
       '<div class="r">' + I.dot + '<span><b>Metal aksam</b> seçtiğin desenle, <b>plastik aksam</b> dokulu siyah kaplamayla kaplanır.</span></div>' +
       '<div class="r">' + I.dot + '<span>Siparişe özel üretilir, <b>1-2 iş gününde</b> kargoda.</span></div>' +
       '<div class="r">' + I.dot + '<span><b>Uygulama seti hediye.</b> Cihazın listede yoksa <a href="' + WA + '" target="_blank" rel="noopener" style="color:#E2C285">WhatsApp\'tan yaz</a>.</span></div>' +
@@ -1173,7 +1176,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '<div>' + TI('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>') + '1-2 iş gününde kargoda</div>' +
     '<div>' + TI('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>') + 'İz bırakmadan sökülür</div>' +
     '<div>' + TI('<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>') + 'Uygulama seti hediye</div>' +
-    '</div><div class="bg-deal"><b>2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim</b>Kamera, lens ve droneunu aynı desenle birlikte kapla. 2.000 ₺ üzeri kargo ücretsiz.</div>';
+    '</div><div class="bg-deal"><b>' + YSD + (window.BG_YS ? ' · 15 Aralık\'a kadar' : '') + '</b>Kamera, lens ve droneunu aynı desenle birlikte kapla. 2.000 ₺ üzeri kargo ücretsiz.</div>';
 
   function fixFooter() {
     var ps = document.querySelectorAll('#app p');

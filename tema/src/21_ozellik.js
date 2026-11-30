@@ -397,7 +397,7 @@
     var box = document.createElement('div'); box.className = 'bgx'; box.setAttribute('data-bgx2k', '1'); box.id = 'bgx-2';
     var SL = [['K', 'KAMERA', ['K']], ['L', 'LENS', ['L']], ['D', 'DRONE / AKSİYON / GİMBAL', ['D', 'A', 'G']]];
     box.innerHTML = badge(2, 'Setini kapla') +
-      '<div class="bgx-hd"><div><h2>Setini aynı desenle kapla.</h2><p class="bgx-sub">Cihazlarını seç, deseni seç, üçünü yan yana gör. 2 kaplamaya 250 ₺, 3 ve üzerine 500 ₺ indirim otomatik hesaplanır.</p></div>' + chips(FEAT) + '</div>' +
+      '<div class="bgx-hd"><div><h2>Setini aynı desenle kapla.</h2><p class="bgx-sub">Cihazlarını seç, deseni seç, üçünü yan yana gör. ' + (window.BG_YS ? 'Yıl sonuna özel tek kaplamada %25, 3 ve üzerinde %30 indirim otomatik hesaplanır.' : '2 kaplamaya 250 ₺, 3 ve üzerine 500 ₺ indirim otomatik hesaplanır.') + '</p></div>' + chips(FEAT) + '</div>' +
       '<div class="bgk-sl">' + SL.map(function (s, i) { return '<div class="bgk-s" data-i="' + i + '"><label for="bgk-q' + i + '">' + s[1] + '</label><input id="bgk-q' + i + '" type="text" autocomplete="off" placeholder="Model yaz…"><button type="button" class="bgk-x" aria-label="Bu cihazı çıkar">×</button><div class="bgk-sg"></div></div>'; }).join('') + '</div>' +
       '<div class="bgk-sc"><canvas width="1500" height="700" role="img" aria-label="Set önizlemesi"></canvas></div>' +
       '<div class="bgk-bot"><div class="bgk-sum" aria-live="polite"></div><div class="bgk-act"><button type="button" class="bgx-btn g" data-a="sh">' + SHARE_IC + 'Setimi paylaş</button><small>Cihaz adına dokun, kendi sayfası seçtiğin desenle açılsın. İndirim sepette otomatik uygulanır.</small></div></div>';
@@ -473,11 +473,11 @@
       requestAnimationFrame(fr);
     }
     function sum() {
-      var L = st.it.filter(Boolean), sub = L.reduce(function (a, d) { return a + (+d.p || 0); }, 0), ds = L.length >= 3 ? 500 : L.length === 2 ? 250 : 0, tot = sub - ds;
+      var L = st.it.filter(Boolean), sub = L.reduce(function (a, d) { return a + (+d.p || 0); }, 0), ds = window.BG_YS ? Math.round(sub * (L.length >= 3 ? 0.30 : L.length ? 0.25 : 0)) : (L.length >= 3 ? 500 : L.length === 2 ? 250 : 0), tot = sub - ds;
       var h = L.map(function (d) { return '<div><a href="/' + d.s + '?desen=' + st.p + '">' + esc(d.b + ' ' + d.m) + ' · ' + esc(NAME[st.p]) + ' →</a><span>' + fmt(d.p) + '</span></div>'; }).join('');
       if (!L.length) h = '<div><span>Bir cihaz seç.</span></div>';
       h += '<div><span>Ara toplam</span><span>' + fmt(sub) + '</span></div>';
-      h += '<div class="ds"><span>Set indirimi' + (ds ? ' (' + L.length + ' kaplama)' : '') + '</span><span>' + (ds ? '−' + fmt(ds) : (L.length === 1 ? 'bir cihaz daha ekle: −250 ₺' : '—')) + '</span></div>';
+      h += '<div class="ds"><span>' + (window.BG_YS ? 'Yıl sonu indirimi' + (ds ? ' (%' + (L.length >= 3 ? 30 : 25) + ')' : '') : 'Set indirimi' + (ds ? ' (' + L.length + ' kaplama)' : '')) + '</span><span>' + (ds ? '−' + fmt(ds) : (L.length === 1 && !window.BG_YS ? 'bir cihaz daha ekle: −250 ₺' : '—')) + '</span></div>';
       h += '<div><span>Kargo</span><span>' + (tot >= 2000 ? 'Ücretsiz' : '200 ₺') + '</span></div>';
       h += '<div class="tt"><span>Toplam</span><span>' + fmt(tot + (tot >= 2000 || !L.length ? 0 : 200)) + '</span></div>';
       box.querySelector('.bgk-sum').innerHTML = h;
