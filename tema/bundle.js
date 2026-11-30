@@ -6626,14 +6626,13 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '.bgys-n{font:italic 900 10.6em/.92 Archivo,Manrope,sans-serif;color:#E2C285;letter-spacing:-.015em;margin:.03em 0 0 -.035em;white-space:nowrap}' +
     '.bgys-s{font-weight:700;font-size:2em;line-height:1.2;margin-top:.12em}' +
     '.bgys-p{margin-top:1.05em;padding:.52em 1em .5em;border:1.5px solid #C9A45C;border-radius:999px;font:italic 900 1.45em/1 Archivo,Manrope,sans-serif;color:#E2C285;white-space:nowrap}' +
-    '.bgys-r{display:flex;align-items:center;gap:1.3em;margin-top:2.3em}' +
-    '.bgys-b{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:1.05em 1.9em;border:0;border-radius:999px;background:#E2C285;color:#141210;font:700 1.0625em/1 Manrope,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .16s ease,transform .16s ease}' +
+    '.bgys-b{display:inline-flex;align-items:center;justify-content:center;margin:2.05em 0 0;padding:1.05em 1.9em;border:0;border-radius:999px;background:#E2C285;color:#141210;font:700 1.0625em/1 Manrope,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .16s ease,transform .16s ease}' +
     '.bgys-b:hover{background:#EDD29C}.bgys-b:active{transform:scale(.97)}' +
     /* tema genelindeki :focus-visible kurali (altin cerceve + 6px kose) kartta ve yuvarlak dugmelerde bozmasin */
     'html .bgys .bgys-c:focus,html .bgys .bgys-c:focus-visible{outline:0!important;border-radius:1.75em}' +
     'html .bgys .bgys-b:focus-visible{outline:2px solid #F2F0EB!important;outline-offset:3px!important;border-radius:999px}' +
     'html .bgys .bgys-x:focus-visible{outline:2px solid #F2F0EB!important;outline-offset:3px!important;border-radius:50%}' +
-    '.bgys-d{font-size:.95em;line-height:1.4;color:#A3A09A}' +
+    '.bgys-d{margin-top:1.05em;font-size:.95em;line-height:1.4;color:#A3A09A}' +
     '.bgys-st{position:absolute;left:29.69em;top:4.53em;width:42.31em;aspect-ratio:677/498.5;pointer-events:none}' +
     '.bgys-st img{position:absolute;display:block;max-width:none;border:0;-webkit-user-select:none;user-select:none}' +
     '.bgys-g{left:0;top:0;width:100%;height:100%}' +
@@ -6646,7 +6645,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '@keyframes bgysFly{from{opacity:0;transform:translate(48%,-56%) rotate(16deg) scale(.8)}to{opacity:1;transform:none}}' +
     '@keyframes bgysHov{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-3.2%) rotate(1.1deg)}}' +
     '.bgys.on .bgys-t>*{animation:bgysUp .55s ' + EZ + ' both}' +
-    '.bgys.on .bgys-t>*:nth-child(1){animation-delay:.12s}.bgys.on .bgys-t>*:nth-child(2){animation-delay:.18s}.bgys.on .bgys-t>*:nth-child(3){animation-delay:.24s}.bgys.on .bgys-t>*:nth-child(4){animation-delay:.3s}.bgys.on .bgys-t>*:nth-child(5){animation-delay:.36s}' +
+    '.bgys.on .bgys-t>*:nth-child(1){animation-delay:.12s}.bgys.on .bgys-t>*:nth-child(2){animation-delay:.18s}.bgys.on .bgys-t>*:nth-child(3){animation-delay:.24s}.bgys.on .bgys-t>*:nth-child(4){animation-delay:.3s}.bgys.on .bgys-t>*:nth-child(5){animation-delay:.36s}.bgys.on .bgys-t>*:nth-child(6){animation-delay:.42s}' +
     '.bgys.on .bgys-g{animation:bgysRise .7s ' + EZ + ' .1s both}' +
     '.bgys.on .bgys-dr{animation:bgysFly .95s ' + EZ + ' .3s both,bgysHov 3.4s ease-in-out 1.25s infinite alternate}' +
     '@media (max-width:899px){' +
@@ -6656,8 +6655,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
       '.bgys-t{position:static;width:auto;padding:.9em 1.5em 1.5em;align-items:center;text-align:center}' +
       '.bgys-l{font-size:1em}.bgys-n{font-size:6.3em;margin-left:0}.bgys-s{font-size:1.45em}' +
       '.bgys-p{font-size:1.15em;margin-top:.85em}' +
-      '.bgys-r{flex-direction:column;align-self:stretch;gap:.75em;margin-top:1.25em}' +
-      '.bgys-b{width:100%;font-size:1.05em}.bgys-d{font-size:.82em}' +
+      '.bgys-b{align-self:stretch;margin-top:1.2em;font-size:1.05em}.bgys-d{margin-top:.85em;font-size:.82em}' +
       '.bgys-x{top:-1.05em;right:-.45em;background:#18181A}' +
     '}' +
     '@media (prefers-reduced-motion:reduce){.bgys,.bgys *{animation:none!important;transition:none!important}}';
@@ -6689,7 +6687,8 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
           '<div class="bgys-n">%25</div>' +
           '<div class="bgys-s">tüm kaplamalarda</div>' +
           '<div class="bgys-p">3+ kaplamada %30</div>' +
-          '<div class="bgys-r"><button type="button" class="bgys-b">Alışverişe başla</button><div class="bgys-d">1–15 Aralık<br>Sepette otomatik uygulanır</div></div>' +
+          '<button type="button" class="bgys-b">Alışverişe başla</button>' +
+          '<div class="bgys-d">1–15 Aralık. İndirim sepette otomatik uygulanır.</div>' +
         '</div>' +
         '<div class="bgys-st">' +
           '<img class="bgys-g" alt="Farklı desenlerde kaplanmış kamera, lens, gimbal ve aksiyon kameraları" src="' + B + 'sahne.webp" srcset="' + B + 'sahne-m.webp 800w, ' + B + 'sahne.webp 1354w" sizes="(max-width:899px) 84vw, 44vw">' +
