@@ -6618,10 +6618,10 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   var css =
     '.bgys{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s ease;font-size:clamp(11.5px,min(1vw,2.1vh),17px);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}' +
     '.bgys.on{opacity:1}' +
-    '.bgys *{box-sizing:border-box}' +
+    '.bgys *{box-sizing:border-box;font-size:inherit}' +
     '.bgys-c{position:relative;width:72em;height:36em;border-radius:1.75em;background:radial-gradient(33em 23em at 71% 60%,rgba(201,164,92,.46),rgba(201,164,92,.14) 55%,rgba(201,164,92,0) 100%),#121214;box-shadow:0 0 0 1px rgba(201,164,92,.4),0 2.5em 6em rgba(0,0,0,.7);transform:translateY(1.2em) scale(.97);transition:transform .55s ' + EZ + ';outline:0}' +
     '.bgys.on .bgys-c{transform:none}' +
-    '.bgys-t{position:absolute;left:4em;top:0;bottom:0;width:26em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#F2F0EB;font-family:Manrope,system-ui,sans-serif;text-align:left}' +
+    '.bgys-t{position:absolute;left:4em;top:0;bottom:0;width:26.5em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#F2F0EB;font-family:Manrope,system-ui,sans-serif;text-align:left}' +
     '.bgys-l{font-weight:600;font-size:1.25em;line-height:1.2;color:#E2C285}' +
     '.bgys-n{font:italic 900 10.6em/.92 Archivo,Manrope,sans-serif;color:#E2C285;letter-spacing:-.015em;margin:.03em 0 0 -.035em;white-space:nowrap}' +
     '.bgys-s{font-weight:700;font-size:2em;line-height:1.2;margin-top:.12em}' +
@@ -6629,7 +6629,10 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '.bgys-r{display:flex;align-items:center;gap:1.3em;margin-top:2.3em}' +
     '.bgys-b{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:1.05em 1.9em;border:0;border-radius:999px;background:#E2C285;color:#141210;font:700 1.0625em/1 Manrope,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .16s ease,transform .16s ease}' +
     '.bgys-b:hover{background:#EDD29C}.bgys-b:active{transform:scale(.97)}' +
-    '.bgys-b:focus-visible,.bgys-x:focus-visible{outline:2px solid #F2F0EB;outline-offset:3px}' +
+    /* tema genelindeki :focus-visible kurali (altin cerceve + 6px kose) kartta ve yuvarlak dugmelerde bozmasin */
+    'html .bgys .bgys-c:focus,html .bgys .bgys-c:focus-visible{outline:0!important;border-radius:1.75em}' +
+    'html .bgys .bgys-b:focus-visible{outline:2px solid #F2F0EB!important;outline-offset:3px!important;border-radius:999px}' +
+    'html .bgys .bgys-x:focus-visible{outline:2px solid #F2F0EB!important;outline-offset:3px!important;border-radius:50%}' +
     '.bgys-d{font-size:.95em;line-height:1.4;color:#A3A09A}' +
     '.bgys-st{position:absolute;left:29.69em;top:4.53em;width:42.31em;aspect-ratio:677/498.5;pointer-events:none}' +
     '.bgys-st img{position:absolute;display:block;max-width:none;border:0;-webkit-user-select:none;user-select:none}' +
@@ -6686,7 +6689,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
           '<div class="bgys-n">%25</div>' +
           '<div class="bgys-s">tüm kaplamalarda</div>' +
           '<div class="bgys-p">3+ kaplamada %30</div>' +
-          '<div class="bgys-r"><button type="button" class="bgys-b">Alışverişe başla</button><div class="bgys-d">1–15 Aralık<br>İndirim sepette otomatik uygulanır</div></div>' +
+          '<div class="bgys-r"><button type="button" class="bgys-b">Alışverişe başla</button><div class="bgys-d">1–15 Aralık<br>Sepette otomatik uygulanır</div></div>' +
         '</div>' +
         '<div class="bgys-st">' +
           '<img class="bgys-g" alt="Farklı desenlerde kaplanmış kamera, lens, gimbal ve aksiyon kameraları" src="' + B + 'sahne.webp" srcset="' + B + 'sahne-m.webp 800w, ' + B + 'sahne.webp 1354w" sizes="(max-width:899px) 84vw, 44vw">' +
