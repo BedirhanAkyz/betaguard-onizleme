@@ -4,6 +4,9 @@
   if (window.__bgTheme) return; window.__bgTheme = 1;
   (function(){ var p = document.createElement('style'); p.id = 'bg-pre'; p.textContent = 'html{background:#0E0E0F!important}body{opacity:0!important}html.bg-ready body{opacity:1!important;transition:opacity .25s ease}'; (document.head || document.documentElement).appendChild(p); setTimeout(function(){ document.documentElement.classList.add('bg-ready'); }, 1000); })();
   var GOLD = '#C9A45C', WA = 'https://wa.me/905353211911';
+  /* v62: yil sonu kampanyasi 1-15 Aralik 2026 (TR saati); bu aralikta set indirimi yerine yuzde 25 / 3+ yuzde 30 */
+  window.BG_YS = (function(){ var t = Date.now(); return t >= 1796072400000 && t <= 1797368399000; })();
+  var YSD = window.BG_YS ? 'Yıl sonu: tüm kaplamalarda %25, 3+ kaplamada %30' : '2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim';
   /* v57: yazi tiplerini artik yukleyici (ikas script'i) sayfanin basinda istiyor; paket indirilip calisana kadar beklenirse
      yavas baglantida yazilar sayfa acildiktan saniyeler sonra degisiyordu (PageSpeed ana sayfa LCP 12 sn). Yukleyici yoksa burada eklenir. */
   if (!document.getElementById('bg-font')) {
@@ -81,7 +84,7 @@
     '';
   var INFO_HTML =
     '<div class="bg-info" data-bg="info">' +
-      '<div class="bg-disc">2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim · 2.000 ₺ üzeri kargo ücretsiz</div>' +
+      '<div class="bg-disc">' + YSD + ' · 2.000 ₺ üzeri kargo ücretsiz</div>' +
       '<div class="r">' + I.dot + '<span><b>Metal aksam</b> seçtiğin desenle, <b>plastik aksam</b> dokulu siyah kaplamayla kaplanır.</span></div>' +
       '<div class="r">' + I.dot + '<span>Siparişe özel üretilir, <b>1-2 iş gününde</b> kargoda.</span></div>' +
       '<div class="r">' + I.dot + '<span><b>Uygulama seti hediye.</b> Cihazın listede yoksa <a href="' + WA + '" target="_blank" rel="noopener" style="color:#E2C285">WhatsApp\'tan yaz</a>.</span></div>' +
@@ -1175,7 +1178,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '<div>' + TI('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>') + '1-2 iş gününde kargoda</div>' +
     '<div>' + TI('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>') + 'İz bırakmadan sökülür</div>' +
     '<div>' + TI('<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>') + 'Uygulama seti hediye</div>' +
-    '</div><div class="bg-deal"><b>2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim</b>Kamera, lens ve droneunu aynı desenle birlikte kapla. 2.000 ₺ üzeri kargo ücretsiz.</div>';
+    '</div><div class="bg-deal"><b>' + YSD + (window.BG_YS ? ' · 15 Aralık\'a kadar' : '') + '</b>Kamera, lens ve droneunu aynı desenle birlikte kapla. 2.000 ₺ üzeri kargo ücretsiz.</div>';
 
   function fixFooter() {
     var ps = document.querySelectorAll('#app p');
@@ -1675,6 +1678,11 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   function wording(){
     [].forEach.call(document.querySelectorAll('.rich-text'), function(el){
       if (el.children.length === 0 && FROM.test(el.textContent)) el.textContent = el.textContent.replace(FROM, '2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim');
+      if (window.BG_YS && el.children.length === 0) {
+        var tx = el.textContent;
+        if (/2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim/.test(tx)) el.textContent = tx.replace(/2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim/, 'Yıl sonu: tüm kaplamalarda %25, 3+ kaplamada %30');
+        else if (/kargo ücretsiz · Uygulama seti hediye/.test(tx) && !/Yıl sonu/.test(tx)) el.textContent = 'Yıl sonu: %25 indirim · 3+ kaplamada %30 · ' + tx;
+      }
     });
   }
 
@@ -2047,7 +2055,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   ].join('');
   var st = document.createElement('style'); st.id = 'bg-theme-css21'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
   var FAQ = [
-    ['Fiyat neye göre değişiyor?', 'Fiyat cihazın modeline göre değişir. Cihazını seçtiğinde net fiyatı görürsün. 2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim sepette uygulanır.'],
+    ['Fiyat neye göre değişiyor?', 'Fiyat cihazın modeline göre değişir. Cihazını seçtiğinde net fiyatı görürsün. '+(window.BG_YS?'15 Aralık\'a kadar tüm kaplamalarda %25, 3 ve üzeri kaplamada %30 indirim sepette uygulanır.':'2 kaplamaya 250 ₺, 3 ve üzeri kaplamaya 500 ₺ indirim sepette uygulanır.')],
     ['Hangi ödeme yöntemleri var?', 'Kredi kartı ve banka kartıyla, ikas güvenli ödeme altyapısı üzerinden ödeme yapabilirsin.'],
     ['İade veya değişim yapabilir miyim?', 'Kaplamalar seçtiğin cihaza özel üretildiği için cayma hakkı kapsamında değildir. Ürün hatalı ya da hasarlı ulaşırsa fotoğrafıyla WhatsApp’tan bildir, inceleyip çözelim.'],
     ['Yanlış cihazı seçtim, ne yapmalıyım?', 'Siparişin üretime girmeden WhatsApp’tan yaz, cihaz bilgisini birlikte düzeltelim.']
@@ -3351,7 +3359,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     if (box && box.getAttribute('data-sig') === sig) return;
     if (!box) { box = document.createElement('div'); box.className = 'bg26-cart'; }
     box.setAttribute('data-sig', sig);
-    var note = n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
+    var note = window.BG_YS ? (n >= 3 ? '✓ Yıl sonu: 3+ kaplamada %30 indirim ödemede uygulanır' : '✓ %25 yıl sonu indirimi ödemede uygulanır · 3. kaplamada %30') : n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
     box.innerHTML = '<div class="bg26-cart-h"><b>Setini tamamla</b><small>' + esc(DSLUG[ds]) + ' deseniyle</small></div><div class="bg26-cart-n">' + note + '</div>' +
       (rec.length ? '<div class="bg26-cart-g">' + rec.map(function(c){ return '<a href="/' + c.s + '?desen=' + ds + '"><span class="im"><img loading="lazy" ' + tattr(c, ds) + ' alt="' + esc(c.b + ' ' + c.m) + ' kaplama"></span><span><span class="n">' + esc(c.b + ' ' + c.m) + '</span><span class="p">' + fmt(c.p) + '</span></span></a>'; }).join('') + '</div>' : '');
     if (box.parentElement !== root) root.insertBefore(box, foot);
@@ -5172,7 +5180,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var box = document.createElement('div'); box.className = 'bgx'; box.setAttribute('data-bgx2k', '1'); box.id = 'bgx-2';
     var SL = [['K', 'KAMERA', ['K']], ['L', 'LENS', ['L']], ['D', 'DRONE / AKSİYON / GİMBAL', ['D', 'A', 'G']]];
     box.innerHTML = badge(2, 'Setini kapla') +
-      '<div class="bgx-hd"><div><h2>Setini aynı desenle kapla.</h2><p class="bgx-sub">Cihazlarını seç, deseni seç, üçünü yan yana gör. 2 kaplamaya 250 ₺, 3 ve üzerine 500 ₺ indirim otomatik hesaplanır.</p></div>' + chips(FEAT) + '</div>' +
+      '<div class="bgx-hd"><div><h2>Setini aynı desenle kapla.</h2><p class="bgx-sub">Cihazlarını seç, deseni seç, üçünü yan yana gör. ' + (window.BG_YS ? 'Yıl sonuna özel tek kaplamada %25, 3 ve üzerinde %30 indirim otomatik hesaplanır.' : '2 kaplamaya 250 ₺, 3 ve üzerine 500 ₺ indirim otomatik hesaplanır.') + '</p></div>' + chips(FEAT) + '</div>' +
       '<div class="bgk-sl">' + SL.map(function (s, i) { return '<div class="bgk-s" data-i="' + i + '"><label for="bgk-q' + i + '">' + s[1] + '</label><input id="bgk-q' + i + '" type="text" autocomplete="off" placeholder="Model yaz…"><button type="button" class="bgk-x" aria-label="Bu cihazı çıkar">×</button><div class="bgk-sg"></div></div>'; }).join('') + '</div>' +
       '<div class="bgk-sc"><canvas width="1500" height="700" role="img" aria-label="Set önizlemesi"></canvas></div>' +
       '<div class="bgk-bot"><div class="bgk-sum" aria-live="polite"></div><div class="bgk-act"><button type="button" class="bgx-btn g" data-a="sh">' + SHARE_IC + 'Setimi paylaş</button><small>Cihaz adına dokun, kendi sayfası seçtiğin desenle açılsın. İndirim sepette otomatik uygulanır.</small></div></div>';
@@ -5248,11 +5256,11 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
       requestAnimationFrame(fr);
     }
     function sum() {
-      var L = st.it.filter(Boolean), sub = L.reduce(function (a, d) { return a + (+d.p || 0); }, 0), ds = L.length >= 3 ? 500 : L.length === 2 ? 250 : 0, tot = sub - ds;
+      var L = st.it.filter(Boolean), sub = L.reduce(function (a, d) { return a + (+d.p || 0); }, 0), ds = window.BG_YS ? Math.round(sub * (L.length >= 3 ? 0.30 : L.length ? 0.25 : 0)) : (L.length >= 3 ? 500 : L.length === 2 ? 250 : 0), tot = sub - ds;
       var h = L.map(function (d) { return '<div><a href="/' + d.s + '?desen=' + st.p + '">' + esc(d.b + ' ' + d.m) + ' · ' + esc(NAME[st.p]) + ' →</a><span>' + fmt(d.p) + '</span></div>'; }).join('');
       if (!L.length) h = '<div><span>Bir cihaz seç.</span></div>';
       h += '<div><span>Ara toplam</span><span>' + fmt(sub) + '</span></div>';
-      h += '<div class="ds"><span>Set indirimi' + (ds ? ' (' + L.length + ' kaplama)' : '') + '</span><span>' + (ds ? '−' + fmt(ds) : (L.length === 1 ? 'bir cihaz daha ekle: −250 ₺' : '—')) + '</span></div>';
+      h += '<div class="ds"><span>' + (window.BG_YS ? 'Yıl sonu indirimi' + (ds ? ' (%' + (L.length >= 3 ? 30 : 25) + ')' : '') : 'Set indirimi' + (ds ? ' (' + L.length + ' kaplama)' : '')) + '</span><span>' + (ds ? '−' + fmt(ds) : (L.length === 1 && !window.BG_YS ? 'bir cihaz daha ekle: −250 ₺' : '—')) + '</span></div>';
       h += '<div><span>Kargo</span><span>' + (tot >= 2000 ? 'Ücretsiz' : '200 ₺') + '</span></div>';
       h += '<div class="tt"><span>Toplam</span><span>' + fmt(tot + (tot >= 2000 || !L.length ? 0 : 200)) + '</span></div>';
       box.querySelector('.bgk-sum').innerHTML = h;
@@ -5427,7 +5435,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   function ensureBar(btn) {
     var bar = document.querySelector('.bga-bar'); if (bar) return bar;
     bar = document.createElement('div'); bar.className = 'bga-bar'; bar.setAttribute('aria-live', 'polite');
-    bar.innerHTML = '<div class="bga-msg"></div><div class="bga-tr"><i></i></div><div class="bga-st"><span>1 kaplama</span><span>2 · 250 ₺ indirim</span><span>3+ · 500 ₺ indirim</span></div>';
+    bar.innerHTML = '<div class="bga-msg"></div><div class="bga-tr"><i></i></div><div class="bga-st">' + (window.BG_YS ? '<span>1 · %25</span><span>2 · %25</span><span>3+ · %30</span>' : '<span>1 kaplama</span><span>2 · 250 ₺ indirim</span><span>3+ · 500 ₺ indirim</span>') + '</div>';
     var host = btn;
     for (var i = 0; i < 6 && host.parentElement; i++) { var cs = getComputedStyle(host.parentElement); if (/flex|grid/.test(cs.display) && !/column/.test(cs.flexDirection) && host.parentElement.children.length > 1) host = host.parentElement; else if (/inline/.test(cs.display)) host = host.parentElement; else break; }
     host.parentNode.insertBefore(bar, host.nextSibling); return bar;
@@ -5435,7 +5443,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   function showBar(btn, n) {
     var bar = ensureBar(btn), msg = bar.querySelector('.bga-msg'), fill = bar.querySelector('.bga-tr i'), sp = bar.querySelectorAll('.bga-st span');
     var k = Math.max(1, Math.min(3, n));
-    msg.innerHTML = k === 1 ? 'Sepete eklendi. <b>1 kaplama daha</b> ekle, <b>250 ₺ indirim</b> kazan.' : k === 2 ? '<b>250 ₺ indirim</b> açıldı. Bir tane daha ekle, indirim <b>500 ₺</b> olsun.' : '<b>500 ₺ set indirimi</b> açıldı.';
+    msg.innerHTML = window.BG_YS ? (k >= 3 ? '<b>%30 yıl sonu indirimi</b> açıldı.' : 'Sepete eklendi, <b>%25 indirim</b> uygulanıyor. ' + (k === 1 ? '<b>2 kaplama daha</b>' : '<b>1 kaplama daha</b>') + ' ekle, indirim <b>%30</b> olsun.') : k === 1 ? 'Sepete eklendi. <b>1 kaplama daha</b> ekle, <b>250 ₺ indirim</b> kazan.' : k === 2 ? '<b>250 ₺ indirim</b> açıldı. Bir tane daha ekle, indirim <b>500 ₺</b> olsun.' : '<b>500 ₺ set indirimi</b> açıldı.';
     [].forEach.call(sp, function (s, i) { s.classList.toggle('on', i < k); });
     if (RM) { fill.style.transition = 'none'; bar.style.transition = 'none'; }
     fill.style.width = '0%';
