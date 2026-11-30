@@ -6614,7 +6614,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '.bgys.on{opacity:1}.bgys-c{position:relative;width:min(420px,86vw);transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.bgys.on .bgys-c{transform:none}' +
     '.bgys-c img{display:block;width:100%;height:auto;max-height:74vh;object-fit:contain;border-radius:22px;border:1px solid rgba(201,164,92,.55);box-shadow:0 30px 80px rgba(0,0,0,.6)}' +
     '.bgys-x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:#141416;color:#F2F0EB;font:600 22px/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
-    '.bgys-b{display:block;margin:14px auto 0;padding:15px 22px;border:0;border-radius:999px;background:#E2C285;color:#0E0E10;font:700 16px/1.1 Manrope,Inter,system-ui,sans-serif;cursor:pointer;width:100%}' +
+    '.bgys-b{display:block;text-align:center;outline:0;box-shadow:none;letter-spacing:.01em;margin:14px auto 0;padding:15px 22px;border:0;border-radius:999px;background:#E2C285;color:#0E0E10;font:700 16px/1.1 Manrope,Inter,system-ui,sans-serif;cursor:pointer;width:100%}' +
     '.bgys-n{margin-top:10px;text-align:center;color:#8E8A83;font:500 13px/1.4 Manrope,Inter,system-ui,sans-serif}';
   function close(el) { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} el.classList.remove('on'); setTimeout(function () { el.remove(); }, 350); document.removeEventListener('keydown', onKey); }
   var root;
