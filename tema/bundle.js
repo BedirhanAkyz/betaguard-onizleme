@@ -6611,15 +6611,16 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   var force = /[?&#]yilsonu\b/.test(location.search + location.hash);
   if ((!window.BG_YS && !force) || window.__bgYsPop) return; window.__bgYsPop = 1;
   if (/^\/(checkout|account|cart)/.test(location.pathname)) return;
+  if (window.innerHeight < 440) return; /* cok basik ekran (yatay telefon): kart sigmaz, sonraki sayfada denenir */
   var KEY = 'bg_ys_pop';
   if (!force) { try { if (sessionStorage.getItem(KEY)) return; } catch (e) {} }
   var B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@d47d66c794510491577e8b2d958bb5edadc08e85/img/site/yilsonu-';
   var EZ = 'cubic-bezier(.2,.8,.2,1)';
   var css =
-    '.bgys{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s ease;font-size:clamp(11.5px,min(1vw,2.1vh),17px);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}' +
+    '.bgys{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s ease;font-size:min(max(11.5px,1vw),2.1vh,17px);touch-action:none;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}' +
     '.bgys.on{opacity:1}' +
     '.bgys *{box-sizing:border-box;font-size:inherit}' +
-    '.bgys-c{position:relative;width:72em;height:36em;border-radius:1.75em;background:radial-gradient(33em 23em at 71% 60%,rgba(201,164,92,.46),rgba(201,164,92,.14) 55%,rgba(201,164,92,0) 100%),#121214;box-shadow:0 0 0 1px rgba(201,164,92,.4),0 2.5em 6em rgba(0,0,0,.7);transform:translateY(1.2em) scale(.97);transition:transform .55s ' + EZ + ';outline:0}' +
+    '.bgys-c{position:relative;width:72em;height:36em;border-radius:1.75em;background:radial-gradient(34em 24em at 71% 60%,rgba(201,164,92,.54),rgba(201,164,92,.17) 55%,rgba(201,164,92,0) 100%),#121214;box-shadow:0 0 0 1px rgba(201,164,92,.4),0 2.5em 6em rgba(0,0,0,.7);transform:translateY(1.2em) scale(.97);transition:transform .55s ' + EZ + ';outline:0}' +
     '.bgys.on .bgys-c{transform:none}' +
     '.bgys-t{position:absolute;left:4em;top:0;bottom:0;width:26.5em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#F2F0EB;font-family:Manrope,system-ui,sans-serif;text-align:left}' +
     '.bgys-l{font-weight:600;font-size:1.25em;line-height:1.2;color:#E2C285}' +
@@ -6650,7 +6651,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '.bgys.on .bgys-dr{animation:bgysFly .95s ' + EZ + ' .3s both,bgysHov 3.4s ease-in-out 1.25s infinite alternate}' +
     '@media (max-width:899px){' +
       '.bgys{font-size:min(4.3vw,2.1vh,20px);font-size:min(4.3vw,2.1dvh,20px)}' +
-      '.bgys-c{width:21.5em;height:auto;display:flex;flex-direction:column;background:radial-gradient(17em 13em at 50% 9.5em,rgba(201,164,92,.46),rgba(201,164,92,.13) 55%,rgba(201,164,92,0) 100%),#121214}' +
+      '.bgys-c{width:21.5em;height:auto;display:flex;flex-direction:column;background:radial-gradient(17em 13em at 50% 9.5em,rgba(201,164,92,.54),rgba(201,164,92,.16) 55%,rgba(201,164,92,0) 100%),#121214}' +
       '.bgys-st{position:relative;left:auto;top:auto;order:-1;width:19.5em;margin:3em auto 0}' +
       '.bgys-t{position:static;width:auto;padding:.9em 1.5em 1.5em;align-items:center;text-align:center}' +
       '.bgys-l{font-size:1em}.bgys-n{font-size:6.3em;margin-left:0}.bgys-s{font-size:1.45em}' +
