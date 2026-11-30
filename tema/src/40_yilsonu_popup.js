@@ -51,7 +51,7 @@
       '.bgys-t{position:static;width:auto;padding:.9em 1.5em 1.5em;align-items:center;text-align:center}' +
       '.bgys-l{font-size:1em}.bgys-n{font-size:6.3em;margin-left:0}.bgys-s{font-size:1.45em}' +
       '.bgys-p{font-size:1.15em;margin-top:.85em}' +
-      '.bgys-b{align-self:stretch;margin-top:1.2em;font-size:1.05em}.bgys-d{margin-top:.85em;font-size:.82em}' +
+      '.bgys-b{align-self:stretch;margin-top:1.2em;font-size:1.05em}.bgys-d{margin-top:.85em;font-size:.84em}.bgys-d span{display:block}' +
       '.bgys-x{top:-1.05em;right:-.45em;background:#18181A}' +
     '}' +
     '@media (prefers-reduced-motion:reduce){.bgys,.bgys *{animation:none!important;transition:none!important}}';
@@ -84,7 +84,7 @@
           '<div class="bgys-s">tüm kaplamalarda</div>' +
           '<div class="bgys-p">3+ kaplamada %30</div>' +
           '<button type="button" class="bgys-b">Alışverişe başla</button>' +
-          '<div class="bgys-d">1–15 Aralık. İndirim sepette otomatik uygulanır.</div>' +
+          '<div class="bgys-d">1–15 Aralık. <span>İndirim sepette otomatik uygulanır.</span></div>' +
         '</div>' +
         '<div class="bgys-st">' +
           '<img class="bgys-g" alt="Farklı desenlerde kaplanmış kamera, lens, gimbal ve aksiyon kameraları" src="' + B + 'sahne.webp" srcset="' + B + 'sahne-m.webp 800w, ' + B + 'sahne.webp 1354w" sizes="(max-width:899px) 84vw, 44vw">' +
