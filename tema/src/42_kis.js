@@ -3,8 +3,8 @@
   var t = Date.now(), force = /[?&]kis\b/.test(location.search);
   if (!(force || (t >= 1796072400000 && t < 1799355600000)) || window.__bgKis) return; window.__bgKis = 1;   /* 01.12.2026 - 08.01.2027 TR */
   var SRC = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@__SITE__/img/site/kis-logo.webp';
-  var css = 'img[data-bg-kislogo]{height:62px!important;width:auto!important;max-width:none!important;object-fit:contain!important;margin:-8px 0 -6px!important}' +
-    '@media (max-width:760px){img[data-bg-kislogo]{height:44px!important;margin:-5px 0 -4px!important}}' +
+  var css = 'img[data-bg-kislogo]{height:82px!important;width:auto!important;max-width:none!important;object-fit:contain!important;margin:-16px 0 -12px -6px!important}' +
+    '@media (max-width:760px){img[data-bg-kislogo]{height:52px!important;margin:-9px 0 -7px -4px!important}}' +
     '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;opacity:.55}' +
     '@media (prefers-reduced-motion:reduce){#bg-kar{display:none}}';
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
