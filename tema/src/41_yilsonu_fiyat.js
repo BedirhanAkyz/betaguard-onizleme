@@ -39,10 +39,12 @@
   /* temanin kendi urettigi "fiyat + <small>" kaliplari: ilk metin dugumunu sar (React disi icerik) */
   function mixed(e) {
     var t = e.firstChild; if (!t || t.nodeType !== 3) return;
-    var tx = t.nodeValue.trim(); if (!PR.test(tx)) return;
+    var full = t.nodeValue.trim(), m = /^(₺\s?[\d.,]+|[\d.,]+\s?₺)(\s*·.*)?$/.exec(full); if (!m) return;   /* v72: "2.000 ₺ · 39 desen" de */
+    var tx = m[1], rest = m[2] || '';
     var n = num(tx); if (!(n > 0) || skip(e)) return;
-    var w = document.createElement('span'); w.className = 'bg-kis-ys'; w.innerHTML = '<span class="ys-o">' + tx + '</span><span class="ys-n">' + fmt(n * RATE) + '</span> ';
+    var w = document.createElement('span'); w.className = 'bg-kis-ys'; w.innerHTML = '<span class="ys-o">' + tx + '</span><span class="ys-n">' + fmt(n * RATE) + '</span>' + (rest ? '' : ' ');
     e.replaceChild(w, t);
+    if (rest) e.insertBefore(document.createTextNode(rest), w.nextSibling);
   }
   var busy = 0;
   function scan() {
@@ -51,7 +53,9 @@
     var all = document.body.querySelectorAll('div,span,p,b,strong,em,small');
     for (var i = 0; i < all.length; i++) {
       var e = all[i];
-      if (!e.children.length) leaf(e);
+      var mc = e.firstChild && e.firstChild.nodeType === 3 && /(^|\s)(pr|bg[\w-]*)(\s|$)/.test(e.className || '') && e.closest('[class*="bg"]');
+      if (!e.children.length && mc && /·/.test(e.textContent)) mixed(e);
+      else if (!e.children.length) leaf(e);
       else if (e.firstChild && e.firstChild.nodeType === 3 && /(^|\s)(pr|bg[\w-]*)(\s|$)/.test(e.className || '') && e.closest('[class*="bg"]')) mixed(e);
     }
   }

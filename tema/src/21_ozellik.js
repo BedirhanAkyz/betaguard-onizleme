@@ -355,10 +355,16 @@
       }, 'image/png');
     });
   }
+  function copyLink(u) {
+    function ok() { toast('Link kopyalandı'); }
+    function fb() { var t = document.createElement('textarea'); t.value = u; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:-100px;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, u.length); var r = false; try { r = document.execCommand('copy'); } catch (e) {} t.remove(); if (r) ok(); else window.prompt ? (toast('Link: ' + u)) : 0; }
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(u).then(ok, fb); return; } } catch (e) {}
+    fb();
+  }
   function S3share() {
     var r = document.querySelector('[data-bgs] .bgs-r'); if (!r) return false; if (r.querySelector('.bgs-share')) return true;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'bgs-share'; b.innerHTML = SHARE_IC + 'Kombinini paylaş';
-    b.addEventListener('click', function () { var s = stage(); shareCard([s.d], s.p); });
+    b.addEventListener('click', function () { var s = stage(); copyLink(location.origin + '/' + s.d.s + '?desen=' + s.p); });   /* v72: gorsel yerine baglanti kopyala */
     r.appendChild(b); return true;
   }
 
