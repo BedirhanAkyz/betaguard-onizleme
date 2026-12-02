@@ -238,7 +238,7 @@
   ].join('');
   var st2 = document.createElement('style'); st2.id = 'bg-theme-css2'; st2.textContent = css2;
   (document.head || document.documentElement).appendChild(st2);
-var LOGOCDN = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/logo/';
+var LOGOCDN = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/logo/';
 var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nikon", "LOGO:nikon.png", 0], ["fujifilm", "LOGO:fujifilm.png", 0], ["dji", "LOGO:dji.png", 0], ["sigma", "LOGO:sigma.png", 0], ["tamron", "LOGO:tamron.svg", 1], ["gopro", "LOGO:gopro.png", 0], ["insta360", "LOGO:insta360.svg", 1], ["samyang", "LOGO:samyang.png", 0], ["viltrox", "LOGO:viltrox.png", 0], ["zhiyun", "LOGO:zhiyun.png", 0]];
   var LOGOC = {"zhiyun": "LOGO:zhiyun-c.png", "fujifilm": "LOGO:fujifilm-c.png", "canon": "LOGO:canon-c.png", "gopro": "LOGO:gopro-c.png", "samyang": "LOGO:samyang-c.png"};
   function marqHTML() {
@@ -375,7 +375,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   function norm(q) { return q.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/g, ''); }
 
   function heroImg() {
-    return 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/site/hero7-900.webp';
+    return 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/hero7-900.webp';
     var h = document.querySelector('img[data-bg-hero]:not([data-bg-top] img)');
     if (!h) {
       var imgs = document.querySelectorAll('#app img');
@@ -937,7 +937,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   /* ---------- v8: Instagram section (Behold JSON feed) in place of the old "Seriler" slider ---------- */
   /* Behold ucretsiz limiti reklam trafigiyle doluyordu: sabit 6 gorsel (img/insta), her biri profile gider */
   var IG_FEED = '';
-  var IG_B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/insta/';
+  var IG_B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/insta/';
   var IG_STATIC = { posts: [
     ['1', 'Insta360, Sony, Canon ve DJI cihazlar Betaguard kaplamalı'],
     ['2', 'Sony Alpha ve Tamron lens Royal desen kaplama'],
@@ -3829,7 +3829,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
 /* v28: ana sayfa giris gorseli -> otomatik gecisli slider (kendi cekimlerimiz) */
 (function () {
   if (window.__bgSlider) return; window.__bgSlider = 1;
-  var B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@ccda2a65/img/site/', B2 = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/site/';
+  var B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@ccda2a65/img/site/', B2 = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/';
   var S = [
     ['hero7.webp', 'Yeşil kamuflaj mini drone kaplaması']
   ];
@@ -4158,7 +4158,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     MORE = '+' + (order.length - FEAT.length) + ' desen';
     return order.map(function (s) {
       var p = P[BYS[s]];
-      return '<button type="button" data-p="' + s + '" class="' + (feat[s] ? '' : 'x') + '" aria-label="' + esc(p[1]) + (LIMITED[s] ? ' (limited)' : '') + ' desenini göster" aria-pressed="false"><img alt="" loading="lazy" decoding="async" width="40" height="40" src="' + 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/site/desen/' + s + '.webp"></button>';
+      return '<button type="button" data-p="' + s + '" class="' + (feat[s] ? '' : 'x') + '" aria-label="' + esc(p[1]) + (LIMITED[s] ? ' (limited)' : '') + ' desenini göster" aria-pressed="false"><img alt="" loading="lazy" decoding="async" width="40" height="40" src="' + 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/desen/' + s + '.webp"></button>';
     }).join('') + '<button type="button" class="bgs-more" aria-expanded="false">' + MORE + '</button>';
   }
 
@@ -4635,7 +4635,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   ].join('');
 
   function badge() { return ''; }
-  function chips(list, cls) { return '<div class="bge-chips ' + (cls || '') + '">' + list.map(function (s) { return '<button type="button" data-p="' + s + '" aria-label="' + esc(NAME[s]) + '" aria-pressed="false"><img alt="" loading="lazy" src="' + 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/site/desen/' + s + '.webp"></button>'; }).join('') + '</div>'; }
+  function chips(list, cls) { return '<div class="bge-chips ' + (cls || '') + '">' + list.map(function (s) { return '<button type="button" data-p="' + s + '" aria-label="' + esc(NAME[s]) + '" aria-pressed="false"><img alt="" loading="lazy" src="' + 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/desen/' + s + '.webp"></button>'; }).join('') + '</div>'; }
   function markChips(root, s) { [].forEach.call(root.querySelectorAll('.bge-chips button'), function (b) { var on = b.getAttribute('data-p') === s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
 
   /* ===== 5: desen bulucu test ===== */
@@ -5014,7 +5014,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   ].join('');
 
   function badge() { return ''; }
-  function chips(list, cls) { return '<div class="bgx-chips ' + (cls || '') + '">' + list.map(function (s) { return '<button type="button" data-p="' + s + '" aria-label="' + esc(NAME[s]) + '" aria-pressed="false"><img alt="" loading="lazy" src="' + 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/site/desen/' + s + '.webp"></button>'; }).join('') + '</div>'; }
+  function chips(list, cls) { return '<div class="bgx-chips ' + (cls || '') + '">' + list.map(function (s) { return '<button type="button" data-p="' + s + '" aria-label="' + esc(NAME[s]) + '" aria-pressed="false"><img alt="" loading="lazy" src="' + 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/desen/' + s + '.webp"></button>'; }).join('') + '</div>'; }
   function markChips(root, s) { [].forEach.call(root.querySelectorAll('.bgx-chips button'), function (b) { var on = b.getAttribute('data-p') === s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
 
   /* ================= ONIZLEME v3: urun sahnesi, set kurucu, paylas, karsilastir, kesim haritasi ================= */
@@ -5194,7 +5194,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var h = '<div class="bgk-pw"><div class="bgk-ph"><span>Desen</span><b class="bgk-ptn"></b><em>' + P.length + ' desen</em></div><div class="bgx-chips bgk-pt" role="group" aria-label="Desen seç">';
     FAM.forEach(function (f) {
       var L = P.filter(function (p) { return f[1].test(p[0]); }); if (!L.length) return;
-      h += '<div class="bgk-fm"><span>' + f[0] + '</span><div>' + L.map(function (p) { var o = bgOut(p[0]); return '<button type="button" data-p="' + p[0] + '" title="' + esc(p[1]) + (o ? ' (tükendi)' : '') + '" aria-label="' + esc(p[1]) + (o ? ', tükendi' : '') + '" aria-pressed="false"' + (o ? ' disabled' : '') + '><img alt="" loading="lazy" src="https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/site/desen/' + p[0] + '.webp"></button>'; }).join('') + '</div></div>';
+      h += '<div class="bgk-fm"><span>' + f[0] + '</span><div>' + L.map(function (p) { var o = bgOut(p[0]); return '<button type="button" data-p="' + p[0] + '" title="' + esc(p[1]) + (o ? ' (tükendi)' : '') + '" aria-label="' + esc(p[1]) + (o ? ', tükendi' : '') + '" aria-pressed="false"' + (o ? ' disabled' : '') + '><img alt="" loading="lazy" src="https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/desen/' + p[0] + '.webp"></button>'; }).join('') + '</div></div>';
     });
     return h + '</div></div>';
   }
@@ -6638,7 +6638,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   if (window.innerHeight < 440) return; /* cok basik ekran (yatay telefon): kart sigmaz, sonraki sayfada denenir */
   var KEY = 'bg_ys_pop';
   if (!force) { try { if (sessionStorage.getItem(KEY)) return; } catch (e) {} }
-  var B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@07c28fea8584944105864ffa9bc75662c3bbbd97/img/site/yilsonu-';
+  var B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/yilsonu-';
   var EZ = 'cubic-bezier(.2,.8,.2,1)';
   var css =
     '.bgys{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s ease;font-size:min(max(11.5px,1vw),2.1vh,17px);touch-action:none;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}' +
@@ -6812,4 +6812,61 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     }).observe(document.body, { subtree: true, childList: true, characterData: true });
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+
+/* ===== 42_kis.js ===== */
+/* v67: kis modu (1 Aralik - 7 Ocak): Noel sapkali logo + hafif bulanik kar yagisi. Onizleme: ?kis */
+(function () {
+  var t = Date.now(), force = /[?&]kis\b/.test(location.search);
+  if (!(force || (t >= 1796072400000 && t < 1799355600000)) || window.__bgKis) return; window.__bgKis = 1;   /* 01.12.2026 - 08.01.2027 TR */
+  var SRC = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/kis-logo.webp';
+  var css = 'img[data-bg-kislogo]{height:82px!important;width:auto!important;max-width:none!important;object-fit:contain!important;margin:-16px 0 -12px -6px!important}' +
+    '@media (max-width:760px){img[data-bg-kislogo]{height:52px!important;margin:-9px 0 -7px -4px!important}}' +
+    '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;opacity:.55}' +
+    '@media (prefers-reduced-motion:reduce){#bg-kar{display:none}}';
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+
+  /* logo: sayfanin ustundeki ikas logosu (df5961f1) */
+  function logo() {
+    var L = document.querySelectorAll('#app img[src*="df5961f1"],#app img[srcset*="df5961f1"]');
+    for (var i = 0; i < L.length; i++) {
+      var im = L[i]; if (im.hasAttribute('data-bg-kislogo') || im.hasAttribute('data-bg-flogo')) continue;
+      var r = im.getBoundingClientRect(); if (r.top > 160 || r.width < 40) continue;
+      im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = SRC; im.alt = 'Betaguard'; im.setAttribute('data-bg-kislogo', '1');
+    }
+  }
+  /* kar: az sayida, bulanik, yavas; sekme gizliyken durur */
+  function kar() {
+    if (/^\/(checkout|cart)/.test(location.pathname) || document.getElementById('bg-kar')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.createElement('canvas'); c.id = 'bg-kar'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    var x = c.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1), F = [], last = 0;
+    function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    var n = W < 700 ? 26 : 48;
+    var spr = {};
+    function sprite(r) {   /* yumusak kenarli kar tanesi (bulanik) */
+      var k = Math.round(r * 2) / 2; if (spr[k]) return spr[k];
+      var s = document.createElement('canvas'), z = Math.ceil(k * 6); s.width = s.height = z * 2; var g = s.getContext('2d');
+      var gr = g.createRadialGradient(z, z, 0, z, z, z); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.35, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, z * 2, z * 2); return (spr[k] = s);
+    }
+    for (var i = 0; i < n; i++) F.push(mk(true));
+    function mk(any) { var r = Math.random(); r = r < .7 ? 1 + Math.random() * 1.2 : 2.2 + Math.random() * 2.2; return { x: Math.random() * W, y: any ? Math.random() * H : -20, r: r, v: .25 + r * .18 + Math.random() * .2, a: .35 + Math.random() * .5, w: Math.random() * 6.28, ws: .004 + Math.random() * .008 }; }
+    function fr(ts) {
+      if (document.hidden) { last = 0; requestAnimationFrame(fr); return; }
+      var dt = last ? Math.min(3, (ts - last) / 16.7) : 1; last = ts;
+      x.clearRect(0, 0, W, H);
+      for (var i = 0; i < F.length; i++) {
+        var f = F[i]; f.w += f.ws * dt; f.y += f.v * dt; f.x += Math.sin(f.w) * .35 * dt;
+        if (f.y > H + 20 || f.x < -30 || f.x > W + 30) { F[i] = mk(false); continue; }
+        var s = sprite(f.r), z = s.width / 2; x.globalAlpha = f.a; x.drawImage(s, f.x - z, f.y - z);
+      }
+      x.globalAlpha = 1; requestAnimationFrame(fr);
+    }
+    requestAnimationFrame(fr);
+  }
+  function go() { logo(); kar(); }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+  new MutationObserver(function () { logo(); }).observe(document.documentElement, { subtree: true, childList: true });
 })();
