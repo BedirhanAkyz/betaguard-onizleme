@@ -1391,6 +1391,8 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
       var d0 = val.replace(/[^\d.]/g, '').replace(/\./g, '');
       if (d0) val = (parseInt(d0, 10) + ek).toLocaleString('tr-TR') + ' ₺';
     }
+    /* v66: yil sonu - buton indirimli fiyati gostersin */
+    if (val && window.__bgYsP && val.indexOf(',') < 0) { var d1 = val.replace(/[^\d.]/g, '').replace(/\./g, ''); if (d1) val = window.__bgYsP(parseInt(d1, 10)).toLocaleString('tr-TR') + ' ₺'; }
     var btn = cartLeaf();
     if (btn) { if (val) { if (btn.getAttribute('data-bg-price') !== val) btn.setAttribute('data-bg-price', val); } else if (btn.hasAttribute('data-bg-price')) btn.removeAttribute('data-bg-price'); }
   }

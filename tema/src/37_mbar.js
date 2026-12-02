@@ -31,7 +31,7 @@
     return btn && gal && pp ? { btn: btn, gal: gal, pp: pp } : null;
   }
   function desen() { var on = document.querySelector('.bg-pp-one.on'); return on ? (on.getAttribute('title') || '') : ''; }
-  function price() { var p = document.querySelector('[data-bg-pprice]'); var m = p ? /[\d.]+\s*₺/.exec(p.textContent || '') : null; return m ? m[0] : ''; }
+  function price() { var p = document.querySelector('[data-bg-pprice]'); var m = p ? /[\d.]+\s*₺/.exec(p.textContent || '') : null; if (m && window.__bgYsP) { var n = parseInt(m[0].replace(/[^\d]/g, ''), 10); if (n) return window.__bgYsP(n).toLocaleString('tr-TR') + ' ₺'; } return m ? m[0] : ''; }
   function soldOut(btn) { return document.documentElement.classList.contains('bg-tk-sel') || (/tükendi/i.test(btn.textContent || '') && !/sepete ekle/i.test(btn.textContent || '')); }
   /* kucuk gorsel: galerideki secili varyant gorselinin 180 px hali (ikas CDN); bulunamazsa kendi onizlememiz */
   function thumb() {
