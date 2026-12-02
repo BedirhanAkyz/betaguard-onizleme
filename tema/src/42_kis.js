@@ -184,7 +184,7 @@
         var cs = getComputedStyle(ch); if (cs.position === 'static') ch.style.position = 'relative'; if (cs.zIndex === 'auto') ch.style.zIndex = '1';
       });
       var c = document.createElement('canvas'); c.className = 'bg-kis-in'; c.setAttribute('aria-hidden', 'true');
-      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;border-radius:inherit;opacity:.75';
+      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;border-radius:inherit;opacity:.95';
       box.insertBefore(c, box.firstChild); inn.push({ c: c, box: box, F: [] });
     });
   }
