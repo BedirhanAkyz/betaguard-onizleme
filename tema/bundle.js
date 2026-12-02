@@ -6927,7 +6927,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '@keyframes bgKisTw{0%{opacity:.35;filter:saturate(.7)}100%{opacity:1}}' +
     '.bg-kis-tag{position:absolute;top:10px;right:10px;z-index:2;padding:4px 9px 4px 8px;border-radius:999px;background:linear-gradient(135deg,#E9CF96,#C9A45C);color:#141210;font:800 11px/1 Manrope,sans-serif;letter-spacing:.02em;box-shadow:0 4px 12px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:4px}' +
     '.bg-kis-tag svg{width:10px;height:10px;display:block}' +
-    '.bg-kis-cd{display:block;margin-top:6px;font:600 12.5px/1.4 Manrope,sans-serif;color:#E2C285}.bg-kis-cd b{font-weight:800;font-variant-numeric:tabular-nums}' +
+    '.bg-deal .bg-kis-cd{display:block!important;margin-top:8px;padding-top:8px;border-top:1px solid rgba(201,164,92,.22);font:600 12.5px/1.4 Manrope,sans-serif!important;color:#C8C4BC!important}.bg-deal .bg-kis-cd em{display:inline!important;font-style:normal;font-weight:800;color:#E2C285;font-variant-numeric:tabular-nums}' +
     '.bg-kis-spk{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;border-radius:inherit;mix-blend-mode:screen}' +
     '.bg-kis-spk i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.9),rgba(226,194,133,.25) 45%,rgba(226,194,133,0) 70%);animation:bgKisSp var(--d) ease-in-out infinite;animation-delay:var(--t);opacity:0}' +
     '@keyframes bgKisSp{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}' +
@@ -6978,7 +6978,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var e = b.querySelector('.bg-kis-cd'); if (!e) { e = document.createElement('span'); e.className = 'bg-kis-cd'; b.appendChild(e); }
     var ms = END - Date.now(); if (ms <= 0) { e.remove(); return; }
     var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-    var t = 'Kampanyanın bitmesine <b>' + (d ? d + ' gün ' : '') + h + ' saat ' + (d ? '' : m + ' dk') + '</b> kaldı';
+    var t = 'Kampanyanın bitmesine <em>' + (d ? d + ' gün ' + h + ' saat' : h + ' saat ' + m + ' dk') + '</em> kaldı';
     if (e.innerHTML !== t) e.innerHTML = t;
   }
   /* vitrin: kartin kenarlarinda seyrek altin isiltilar */
