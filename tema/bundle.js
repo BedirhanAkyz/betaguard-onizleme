@@ -5572,7 +5572,8 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var r = document.querySelector('.bg-gal .bg-rep') || document.querySelector('.bg-rep:not(.bgv-rep)'), pp = document.querySelector('.bg-pp'), c = document.querySelector('.bgv-rep');
     if (!r || !pp) { if (c && !pp) c.remove(); return; }
     if (!c) { c = r.cloneNode(true); c.classList.add('bgv-rep'); c.style.marginTop = '14px'; }
-    if (c.previousElementSibling !== pp) pp.parentNode.insertBefore(c, pp.nextSibling);
+    /* v72: .bg-pp artik body'nin dogrudan cocugu; disina eklenince not footer'in altina dusuyordu. Notu desen kutusunun icine, en sona koy */
+    if (c.parentNode !== pp) pp.appendChild(c);
   }
   /* kucuk yazilar 12,5 px; buyuk harfli kucuk etiketler normal yazi; 0x numaralari gizli. Her ogeyi bir kez kontrol eder */
   function tr(t) { var l = t.toLocaleLowerCase('tr'); return l.charAt(0).toLocaleUpperCase('tr') + l.slice(1); }
