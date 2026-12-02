@@ -29,6 +29,7 @@
     return !!e.closest('.bgx,[data-bgx2k],.bgk-sum,.pcz,.pcz-price,[data-bg-zero],.bg26-cart,.bga,.bgys') || cartOverlay(e);
   }
   function leaf(e) {
+    if (e.closest('.ys-o,.ys-n,.bg-kis-ys')) return;   /* v69: kendi yazdigimiz fiyatlara tekrar dokunma */
     var tx = (e.textContent || '').trim();
     if (!PR.test(tx)) { if (e.hasAttribute('data-ysn')) { e.removeAttribute('data-ysn'); e.removeAttribute('data-yso'); } return; }
     if (e.getAttribute('data-yso') === tx) return;
@@ -40,7 +41,7 @@
     var t = e.firstChild; if (!t || t.nodeType !== 3) return;
     var tx = t.nodeValue.trim(); if (!PR.test(tx)) return;
     var n = num(tx); if (!(n > 0) || skip(e)) return;
-    var w = document.createElement('span'); w.innerHTML = '<span class="ys-o">' + tx + '</span><span class="ys-n">' + fmt(n * RATE) + '</span> ';
+    var w = document.createElement('span'); w.className = 'bg-kis-ys'; w.innerHTML = '<span class="ys-o">' + tx + '</span><span class="ys-n">' + fmt(n * RATE) + '</span> ';
     e.replaceChild(w, t);
   }
   var busy = 0;

@@ -146,7 +146,7 @@
   /* kategori/arama kartlari (temanin kendi kartlari): %25 etiketi */
   function tags() {
     if (!window.BG_YS) return;
-    var L = document.querySelectorAll('[class*="bg26"] .im, [class*="bg26"] .th');
+    var L = document.querySelectorAll('[class*="bg26"] .im, [class*="bg26"] .th, .bg27-c .im');
     for (var i = 0; i < L.length; i++) {
       var e = L[i]; if (e.querySelector('.bg-kis-tag') || !e.closest('a[href]') || !e.querySelector('img')) continue;
       if (e.getBoundingClientRect().width < 120) continue;
