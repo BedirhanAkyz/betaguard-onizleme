@@ -73,8 +73,8 @@
   }
   function capSvg(w, h, seed) {
     var r = seed, rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; };
-    var n = Math.max(6, Math.round(w / 34)), pts = [], base = h - 2;
-    for (var i = 0; i <= n; i++) { var u = i / n, tp = Math.sin(Math.PI * u), y = base - (h * .55 + rnd() * h * .4) * Math.pow(tp, .6); pts.push([u * w, y]); }
+    var n = Math.max(6, Math.round(w / 26)), pts = [], base = h - 2;
+    for (var i = 0; i <= n; i++) { var u = i / n, tp = Math.sin(Math.PI * u), y = base - (h * .45 + rnd() * h * .5) * Math.pow(tp, .45); pts.push([u * w, y]); }
     var d = 'M0 ' + base;
     for (i = 1; i < pts.length; i++) { var p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2; d += ' Q' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + ((p0[1] + p1[1]) / 2).toFixed(1); }
     d += ' L' + w + ' ' + base + ' Q' + w * .5 + ' ' + (h + 3) + ' 0 ' + base + 'Z';
@@ -87,7 +87,7 @@
       var el = document.querySelector(c[0]), k = c[3], cap = capEls[k];
       if (!el || !el.offsetParent) { if (cap) cap.style.display = 'none'; return; }
       var r = el.getBoundingClientRect(); if (r.width < 200) return;
-      var mob = innerWidth < 700, w = Math.round(c[1] === 'w' ? r.width : r.width * (mob ? Math.min(.6, c[2] * 1.7) : c[2])), h = mob ? 13 : 17;
+      var mob = innerWidth < 700, w = Math.round(c[1] === 'w' ? r.width : r.width * (mob ? Math.min(.6, c[2] * 1.7) : c[2])), h = mob ? 16 : 24;
       if (!cap) { cap = capEls[k] = document.createElement('div'); cap.className = 'bg-kis-cap'; cap.setAttribute('aria-hidden', 'true'); document.body.appendChild(cap); }
       if (cap.__w !== w) { cap.__w = w; cap.style.width = w + 'px'; cap.style.height = (h + 4) + 'px'; cap.style.background = 'url("' + capSvg(w, h, 7 + k * 13) + '") 0 0/100% 100% no-repeat'; }
       var x = c[1] === 'l' ? r.left + 30 : c[1] === 'r' ? r.right - 30 - w : r.left;
