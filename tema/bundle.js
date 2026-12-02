@@ -6822,7 +6822,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   var SRC = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/kis-logo.webp';
   var css = 'img[data-bg-kislogo]{height:82px!important;width:auto!important;max-width:none!important;object-fit:contain!important;margin:-16px 0 -12px -6px!important}' +
     '@media (max-width:760px){img[data-bg-kislogo]{height:52px!important;margin:-9px 0 -7px -4px!important}}' +
-    '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;opacity:.55}' +
+    '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6}html.bg-kar #app{position:relative;z-index:1}' +
     '@media (prefers-reduced-motion:reduce){#bg-kar{display:none}}';
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
@@ -6839,7 +6839,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   function kar() {
     if (/^\/(checkout|cart)/.test(location.pathname) || document.getElementById('bg-kar')) return;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c = document.createElement('canvas'); c.id = 'bg-kar'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    var c = document.createElement('canvas'); c.id = 'bg-kar'; c.setAttribute('aria-hidden', 'true'); document.body.insertBefore(c, document.body.firstChild); document.documentElement.classList.add('bg-kar');   /* v67c: kar modullerin arkasinda */
     var x = c.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1), F = [], last = 0;
     function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener('resize', size);
