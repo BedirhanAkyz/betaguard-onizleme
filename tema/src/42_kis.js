@@ -122,7 +122,7 @@
   function garland() {
     if (/^\/(checkout|cart)/.test(location.pathname)) return;
     var nav = null, A = document.querySelectorAll('#app a');
-    for (var i = 0; i < A.length; i++) { if (A[i].textContent.trim() === 'Blog' && A[i].getBoundingClientRect().top < 140) { nav = A[i]; break; } }
+    for (var i = 0; i < A.length; i++) { var rb = A[i].getBoundingClientRect(); if (A[i].textContent.trim() === 'Blog' && rb.width > 0 && rb.top > 0 && rb.top < 140) { nav = A[i]; break; } }
     if (!nav) nav = document.querySelector('[data-bg-kislogo]');   /* v70: mobilde menu linkleri gizli, logonun satirini kullan */
     if (!nav) return;
     var row = nav; for (var k = 0; k < 4 && row.parentElement; k++) { row = row.parentElement; if (row.getBoundingClientRect().width > innerWidth * .5) break; }
