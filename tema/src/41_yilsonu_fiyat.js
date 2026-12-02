@@ -18,7 +18,7 @@
     'html [data-bg-pprice][data-ysn][data-ysn]{font-size:19px!important;font-weight:700!important}' +
     'html [data-bg-pprice][data-ysn][data-ysn]::after{font:800 30px Archivo,sans-serif;margin-left:12px;vertical-align:-4px}' +
     'html:not(.bg-hasprice) [data-bg-pprice][data-ysn]::after,html.bg-nomodel [data-bg-pprice][data-ysn]::after{display:none!important}' +
-    '.ys-o{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8E8A83;font-weight:600;margin-right:.4em}.ys-n{color:#E2C285;font-weight:800}';
+    '.ys-o{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8E8A83;font-weight:600;margin-right:.4em}.ys-n{color:#E2C285;font-weight:800}.ys-r{display:block;margin-top:2px;font-size:.88em;font-weight:500;opacity:.75}';
   var st = document.createElement('style'); st.id = 'bg-ysf-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
   var PR = /^(₺\s?[\d.,]+|[\d.,]+\s?₺)$/;
   function cartOverlay(e) {
@@ -29,7 +29,7 @@
     return !!e.closest('.bgx,[data-bgx2k],.bgk-sum,.pcz,.pcz-price,[data-bg-zero],.bg26-cart,.bga,.bgys') || cartOverlay(e);
   }
   function leaf(e) {
-    if (e.closest('.ys-o,.ys-n,.bg-kis-ys')) return;   /* v69: kendi yazdigimiz fiyatlara tekrar dokunma */
+    if (e.closest('.ys-o,.ys-n,.ys-r,.bg-kis-ys')) return;   /* v69: kendi yazdigimiz fiyatlara tekrar dokunma */
     var tx = (e.textContent || '').trim();
     if (!PR.test(tx)) { if (e.hasAttribute('data-ysn')) { e.removeAttribute('data-ysn'); e.removeAttribute('data-yso'); } return; }
     if (e.getAttribute('data-yso') === tx) return;
@@ -44,7 +44,7 @@
     var n = num(tx); if (!(n > 0) || skip(e)) return;
     var w = document.createElement('span'); w.className = 'bg-kis-ys'; w.innerHTML = '<span class="ys-o">' + tx + '</span><span class="ys-n">' + fmt(n * RATE) + '</span>' + (rest ? '' : ' ');
     e.replaceChild(w, t);
-    if (rest) e.insertBefore(document.createTextNode(rest), w.nextSibling);
+    if (rest) { var r2 = document.createElement('span'); r2.className = 'ys-r'; r2.textContent = rest.replace(/^\s*·\s*/, ''); e.insertBefore(r2, w.nextSibling); }
   }
   var busy = 0;
   function scan() {
