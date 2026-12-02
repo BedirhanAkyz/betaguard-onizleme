@@ -80,7 +80,7 @@
     d += ' L' + w + ' ' + base + ' Q' + w * .5 + ' ' + (h + 3) + ' 0 ' + base + 'Z';
     return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + (h + 4) + '" viewBox="0 0 ' + w + ' ' + (h + 4) + '"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef1f6"/><stop offset="1" stop-color="#cfd6e2"/></linearGradient></defs><path d="' + d + '" fill="url(#g)"/></svg>');
   }
-  var CAPS = [['section.bgs', 'l', .34, 0], ['#bgx-2', 'r', .28, 1], ['.bg-ft', 'w', 1, 2]], capEls = {};
+  var CAPS = [['section.bgs', 'l', .34, 0], ['#bgx-2', 'r', .28, 1]], capEls = {};
   function caps() {
     if (/^\/(checkout|cart)/.test(location.pathname)) return;
     CAPS.forEach(function (c) {
