@@ -1393,6 +1393,8 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
       var d0 = val.replace(/[^\d.]/g, '').replace(/\./g, '');
       if (d0) val = (parseInt(d0, 10) + ek).toLocaleString('tr-TR') + ' ₺';
     }
+    /* v66: yil sonu - buton indirimli fiyati gostersin */
+    if (val && window.__bgYsP && val.indexOf(',') < 0) { var d1 = val.replace(/[^\d.]/g, '').replace(/\./g, ''); if (d1) val = window.__bgYsP(parseInt(d1, 10)).toLocaleString('tr-TR') + ' ₺'; }
     var btn = cartLeaf();
     if (btn) { if (val) { if (btn.getAttribute('data-bg-price') !== val) btn.setAttribute('data-bg-price', val); } else if (btn.hasAttribute('data-bg-price')) btn.removeAttribute('data-bg-price'); }
   }
@@ -6425,7 +6427,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     return btn && gal && pp ? { btn: btn, gal: gal, pp: pp } : null;
   }
   function desen() { var on = document.querySelector('.bg-pp-one.on'); return on ? (on.getAttribute('title') || '') : ''; }
-  function price() { var p = document.querySelector('[data-bg-pprice]'); var m = p ? /[\d.]+\s*₺/.exec(p.textContent || '') : null; return m ? m[0] : ''; }
+  function price() { var p = document.querySelector('[data-bg-pprice]'); var m = p ? /[\d.]+\s*₺/.exec(p.textContent || '') : null; if (m && window.__bgYsP) { var n = parseInt(m[0].replace(/[^\d]/g, ''), 10); if (n) return window.__bgYsP(n).toLocaleString('tr-TR') + ' ₺'; } return m ? m[0] : ''; }
   function soldOut(btn) { return document.documentElement.classList.contains('bg-tk-sel') || (/tükendi/i.test(btn.textContent || '') && !/sepete ekle/i.test(btn.textContent || '')); }
   /* kucuk gorsel: galerideki secili varyant gorselinin 180 px hali (ikas CDN); bulunamazsa kendi onizlememiz */
   function thumb() {
@@ -6743,4 +6745,71 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   }
   function start() { setTimeout(show, force ? 300 : 1400); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+
+/* ===== 41_yilsonu_fiyat.js ===== */
+/* v66: yil sonu kampanyasi boyunca (BG_YS) fiyatlar her yerde indirimli gorunsun: eski fiyat ustu cizili, yanina %25 indirimli fiyat.
+   Sepet cekmecesi ve odeme haric (orada ikas zaten indirimli tutari gosteriyor). Onizleme: adrese ?ysfiyat ekle.
+   React'in yonettigi metne dokunmamak icin metin degismez; yeni fiyat data-ysn ozelligi + ::after ile cizilir. */
+(function () {
+  var force = /[?&]ysfiyat\b/.test(location.search);
+  if ((!window.BG_YS && !force) || window.__bgYsF) return; window.__bgYsF = 1;
+  var RATE = 0.75;
+  window.__bgYsP = function (n) { return Math.round(n * RATE); };
+  function num(t) {
+    t = String(t).trim(); var m;
+    if ((m = /^([\d.]+)(?:,(\d\d))?\s?₺$/.exec(t))) return parseFloat(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2] : ''));
+    if ((m = /^₺\s?([\d,]+)(?:\.(\d\d))?$/.exec(t))) return parseFloat(m[1].replace(/,/g, '') + (m[2] ? '.' + m[2] : ''));
+    return NaN;
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('tr-TR') + ' ₺'; }
+  var css = 'html [data-ysn][data-ysn]{text-decoration:line-through!important;text-decoration-thickness:1.5px!important;text-decoration-color:rgba(163,160,154,.9)!important;color:#8E8A83!important;-webkit-text-fill-color:#8E8A83!important;white-space:nowrap}' +
+    'html [data-ysn][data-ysn]::after{content:attr(data-ysn);display:inline-block;margin-left:.42em;text-decoration:none!important;color:#E2C285!important;-webkit-text-fill-color:#E2C285!important;font-weight:800}' +
+    'html [data-bg-pprice][data-ysn][data-ysn]{font-size:19px!important;font-weight:700!important}' +
+    'html [data-bg-pprice][data-ysn][data-ysn]::after{font:800 30px Archivo,sans-serif;margin-left:12px;vertical-align:-4px}' +
+    'html:not(.bg-hasprice) [data-bg-pprice][data-ysn]::after,html.bg-nomodel [data-bg-pprice][data-ysn]::after{display:none!important}' +
+    '.ys-o{text-decoration:line-through;text-decoration-thickness:1.5px;color:#8E8A83;font-weight:600;margin-right:.4em}.ys-n{color:#E2C285;font-weight:800}';
+  var st = document.createElement('style'); st.id = 'bg-ysf-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var PR = /^(₺\s?[\d.,]+|[\d.,]+\s?₺)$/;
+  function cartOverlay(e) {
+    var o = e.closest('.overlay'); if (!o) return false;
+    return !!o.querySelector('a[href*="/cart"],a[href*="checkout"]') || /Ara Toplam|Ödemeye Geç|Sepetim/i.test(o.textContent || '');
+  }
+  function skip(e) {
+    return !!e.closest('.bgx,[data-bgx2k],.bgk-sum,.pcz,.pcz-price,[data-bg-zero],.bg26-cart,.bga,.bgys') || cartOverlay(e);
+  }
+  function leaf(e) {
+    var tx = (e.textContent || '').trim();
+    if (!PR.test(tx)) { if (e.hasAttribute('data-ysn')) { e.removeAttribute('data-ysn'); e.removeAttribute('data-yso'); } return; }
+    if (e.getAttribute('data-yso') === tx) return;
+    var n = num(tx); if (!(n > 0) || skip(e)) { e.removeAttribute('data-ysn'); return; }
+    e.setAttribute('data-yso', tx); e.setAttribute('data-ysn', fmt(n * RATE));
+  }
+  /* temanin kendi urettigi "fiyat + <small>" kaliplari: ilk metin dugumunu sar (React disi icerik) */
+  function mixed(e) {
+    var t = e.firstChild; if (!t || t.nodeType !== 3) return;
+    var tx = t.nodeValue.trim(); if (!PR.test(tx)) return;
+    var n = num(tx); if (!(n > 0) || skip(e)) return;
+    var w = document.createElement('span'); w.innerHTML = '<span class="ys-o">' + tx + '</span><span class="ys-n">' + fmt(n * RATE) + '</span> ';
+    e.replaceChild(w, t);
+  }
+  var busy = 0;
+  function scan() {
+    busy = 0;
+    if (/^\/(checkout|cart|account)/.test(location.pathname)) return;
+    var all = document.body.querySelectorAll('div,span,p,b,strong,em,small');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (!e.children.length) leaf(e);
+      else if (e.firstChild && e.firstChild.nodeType === 3 && /(^|\s)(pr|bg[\w-]*)(\s|$)/.test(e.className || '') && e.closest('[class*="bg"]')) mixed(e);
+    }
+  }
+  function q() { if (!busy) { busy = 1; (window.requestAnimationFrame || setTimeout)(function () { setTimeout(scan, 60); }); } }
+  function start() {
+    scan();
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.nodeType === 1 && t.id === 'bg-ysf-css') continue; q(); return; }
+    }).observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
