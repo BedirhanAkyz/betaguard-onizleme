@@ -1277,7 +1277,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var d = document, now = Date.now(); if (!ps0) ps0 = now;
     if (now - ps0 > 1200) return true;
     var pp = d.querySelector('.bg-pp'); if (!pp) return false;
-    if (now - psL < 40) return false; psL = now;                     /* olcum en sik 40 ms'de bir (her olcum yerlesim hesabi tetikler) */
+    if (now - psL < 110) return false; psL = now;                     /* olcum en sik 40 ms'de bir (her olcum yerlesim hesabi tetikler) */
     try { if (ppState) syncPP(); } catch (e) {}                      /* yuzen galeri / desen kutusu guncel yerinde olsun */
     var g = d.querySelector('.bg-gal'), dev = false; try { dev = !!(window.__bgIsDev && window.__bgIsDev()); } catch (e) {}
     if (dev && (!d.documentElement.classList.contains('bg26-dev') || (g && g.querySelector('.bg-gal-main') && !g.querySelector('.bgp')))) { psSig = ''; return false; }
@@ -1287,7 +1287,9 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   }
   function mark() { var de = document.documentElement; if (de.classList.contains('bg-ready')) return; var ok = isHome() ? !!document.querySelector('[data-bg-top]') : (!isProd() || prodSettled()); if (ok) de.classList.add('bg-ready'); }
   function start() { if (started) return; started = true; try { run(); } finally { mark(); } }
-  var mkT = setInterval(function () { if (document.documentElement.classList.contains('bg-ready')) { clearInterval(mkT); return; } if (started) mark(); }, 50);
+  /* v75: kontrol requestAnimationFrame icinde ve en sik ~110 ms'de bir (eskiden 50 ms'lik setInterval her seferinde
+     ayri bir zorunlu yerlesim hesabi tetikliyordu; yavas PC'de urun sayfasi acilirken ~1 sn kilitleniyordu) */
+  (function mkLoop() { if (document.documentElement.classList.contains('bg-ready')) return; requestAnimationFrame(function () { if (started) mark(); setTimeout(mkLoop, 90); }); })();
   setTimeout(function () { document.documentElement.classList.add('bg-ready'); }, isProd() ? 3000 : 1000);   /* yedek: urun sayfasinda duzenin oturmasi icin daha uzun */
   /* yazi tipi / gorseller sonradan gelince yuzen galeri ve desen kutusu 400 ms'lik turu beklemeden yerine otursun */
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ppState) syncPP(); }); } catch (e) {}
@@ -7097,9 +7099,10 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     pile = document.createElement('div'); pile.id = 'bg-kis-pile'; pile.setAttribute('aria-hidden', 'true'); document.body.appendChild(pile);
     sman = document.createElement('div'); sman.id = 'bg-kis-sman'; sman.setAttribute('aria-hidden', 'true');
     sman.innerHTML = '<div class="ball"></div><div class="man">' + SMAN + '</div>'; document.body.appendChild(sman);
-    addEventListener('scroll', pileTick, { passive: true }); addEventListener('resize', function () { pw = 0; pileTick(); });
+    var ptQ = 0; addEventListener('scroll', function () { if (ptQ) return; ptQ = 1; requestAnimationFrame(function () { ptQ = 0; pileTick(); }); }, { passive: true }); addEventListener('resize', function () { pw = 0; pileTick(); });
     pileTick();
   }
+  var smanW = 0, pw2 = 0;
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function pileTick() {
     if (!pile) return;
@@ -7108,12 +7111,13 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var max = document.documentElement.scrollHeight - innerHeight, p = max > 200 ? cl(scrollY / max) : 0;
     var mbar = document.documentElement.classList.contains('bg-mbar-on') && document.querySelector('.bg-mbar');
     var mb = mbar && mbar.offsetHeight ? mbar.offsetHeight : 0;
+    if (pw2 !== w) { pw2 = w; smanW = sman.offsetWidth; }
     document.documentElement.style.setProperty('--mb', mb + 'px');
     var ph = cl(p / .85);                                   /* birikinti: %85'te tam boy */
     pile.style.transform = 'scaleY(' + (ph * (mob ? 1 : .8)).toFixed(3) + ')';
     document.documentElement.style.setProperty('--ph', Math.round(H * ph * (mob ? 1 : .8) * .55) + 'px');
     /* kartopu: %50-%80 arasi soldan yuvarlanip buyur, sonra kardan adam kurulur */
-    var ball = sman.querySelector('.ball'), man = sman.querySelector('.man'), sw = sman.offsetWidth || 64;
+    var ball = sman.querySelector('.ball'), man = sman.querySelector('.man'), sw = smanW || (smanW = sman.offsetWidth) || 64;
     var q = cl((p - .5) / .3), r = .25 + .75 * q;           /* boyut */
     var x = -sw + (sw * .16 + sw) * q;                       /* soldan gelir */
     ball.style.width = ball.style.height = Math.round(sw * .69) + 'px';
@@ -7130,5 +7134,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   setInterval(cd, 30000);
   function go() { logo(); kar(); ann(); caps(); extras(); }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
-  new MutationObserver(function () { logo(); ann(); capsSoon(); exSoon(); }).observe(document.documentElement, { subtree: true, childList: true });
+  /* v75: degisiklik basina degil, kare basina en fazla bir kez (logo/ann yerlesim olcuyor; yuklemede yuzlerce kez zorunlu layout) */
+  var moQ = 0;
+  new MutationObserver(function () { if (moQ) return; moQ = 1; requestAnimationFrame(function () { moQ = 0; logo(); ann(); capsSoon(); exSoon(); }); }).observe(document.documentElement, { subtree: true, childList: true });
 })();
