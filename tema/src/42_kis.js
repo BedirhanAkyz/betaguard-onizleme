@@ -244,9 +244,10 @@
     pile = document.createElement('div'); pile.id = 'bg-kis-pile'; pile.setAttribute('aria-hidden', 'true'); document.body.appendChild(pile);
     sman = document.createElement('div'); sman.id = 'bg-kis-sman'; sman.setAttribute('aria-hidden', 'true');
     sman.innerHTML = '<div class="ball"></div><div class="man">' + SMAN + '</div>'; document.body.appendChild(sman);
-    addEventListener('scroll', pileTick, { passive: true }); addEventListener('resize', function () { pw = 0; pileTick(); });
+    var ptQ = 0; addEventListener('scroll', function () { if (ptQ) return; ptQ = 1; requestAnimationFrame(function () { ptQ = 0; pileTick(); }); }, { passive: true }); addEventListener('resize', function () { pw = 0; pileTick(); });
     pileTick();
   }
+  var smanW = 0, pw2 = 0;
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function pileTick() {
     if (!pile) return;
@@ -255,12 +256,13 @@
     var max = document.documentElement.scrollHeight - innerHeight, p = max > 200 ? cl(scrollY / max) : 0;
     var mbar = document.documentElement.classList.contains('bg-mbar-on') && document.querySelector('.bg-mbar');
     var mb = mbar && mbar.offsetHeight ? mbar.offsetHeight : 0;
+    if (pw2 !== w) { pw2 = w; smanW = sman.offsetWidth; }
     document.documentElement.style.setProperty('--mb', mb + 'px');
     var ph = cl(p / .85);                                   /* birikinti: %85'te tam boy */
     pile.style.transform = 'scaleY(' + (ph * (mob ? 1 : .8)).toFixed(3) + ')';
     document.documentElement.style.setProperty('--ph', Math.round(H * ph * (mob ? 1 : .8) * .55) + 'px');
     /* kartopu: %50-%80 arasi soldan yuvarlanip buyur, sonra kardan adam kurulur */
-    var ball = sman.querySelector('.ball'), man = sman.querySelector('.man'), sw = sman.offsetWidth || 64;
+    var ball = sman.querySelector('.ball'), man = sman.querySelector('.man'), sw = smanW || (smanW = sman.offsetWidth) || 64;
     var q = cl((p - .5) / .3), r = .25 + .75 * q;           /* boyut */
     var x = -sw + (sw * .16 + sw) * q;                       /* soldan gelir */
     ball.style.width = ball.style.height = Math.round(sw * .69) + 'px';
@@ -277,5 +279,7 @@
   setInterval(cd, 30000);
   function go() { logo(); kar(); ann(); caps(); extras(); }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
-  new MutationObserver(function () { logo(); ann(); capsSoon(); exSoon(); }).observe(document.documentElement, { subtree: true, childList: true });
+  /* v75: degisiklik basina degil, kare basina en fazla bir kez (logo/ann yerlesim olcuyor; yuklemede yuzlerce kez zorunlu layout) */
+  var moQ = 0;
+  new MutationObserver(function () { if (moQ) return; moQ = 1; requestAnimationFrame(function () { moQ = 0; logo(); ann(); capsSoon(); exSoon(); }); }).observe(document.documentElement, { subtree: true, childList: true });
 })();

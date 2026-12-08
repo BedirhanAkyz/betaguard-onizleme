@@ -1275,7 +1275,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var d = document, now = Date.now(); if (!ps0) ps0 = now;
     if (now - ps0 > 1200) return true;
     var pp = d.querySelector('.bg-pp'); if (!pp) return false;
-    if (now - psL < 40) return false; psL = now;                     /* olcum en sik 40 ms'de bir (her olcum yerlesim hesabi tetikler) */
+    if (now - psL < 110) return false; psL = now;                     /* olcum en sik 40 ms'de bir (her olcum yerlesim hesabi tetikler) */
     try { if (ppState) syncPP(); } catch (e) {}                      /* yuzen galeri / desen kutusu guncel yerinde olsun */
     var g = d.querySelector('.bg-gal'), dev = false; try { dev = !!(window.__bgIsDev && window.__bgIsDev()); } catch (e) {}
     if (dev && (!d.documentElement.classList.contains('bg26-dev') || (g && g.querySelector('.bg-gal-main') && !g.querySelector('.bgp')))) { psSig = ''; return false; }
@@ -1285,7 +1285,9 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   }
   function mark() { var de = document.documentElement; if (de.classList.contains('bg-ready')) return; var ok = isHome() ? !!document.querySelector('[data-bg-top]') : (!isProd() || prodSettled()); if (ok) de.classList.add('bg-ready'); }
   function start() { if (started) return; started = true; try { run(); } finally { mark(); } }
-  var mkT = setInterval(function () { if (document.documentElement.classList.contains('bg-ready')) { clearInterval(mkT); return; } if (started) mark(); }, 50);
+  /* v75: kontrol requestAnimationFrame icinde ve en sik ~110 ms'de bir (eskiden 50 ms'lik setInterval her seferinde
+     ayri bir zorunlu yerlesim hesabi tetikliyordu; yavas PC'de urun sayfasi acilirken ~1 sn kilitleniyordu) */
+  (function mkLoop() { if (document.documentElement.classList.contains('bg-ready')) return; requestAnimationFrame(function () { if (started) mark(); setTimeout(mkLoop, 90); }); })();
   setTimeout(function () { document.documentElement.classList.add('bg-ready'); }, isProd() ? 3000 : 1000);   /* yedek: urun sayfasinda duzenin oturmasi icin daha uzun */
   /* yazi tipi / gorseller sonradan gelince yuzen galeri ve desen kutusu 400 ms'lik turu beklemeden yerine otursun */
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ppState) syncPP(); }); } catch (e) {}
