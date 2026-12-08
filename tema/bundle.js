@@ -1254,8 +1254,15 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     if (started) mark();
     busy = false;
   }
-  var tmr = null;
-  function schedule() { if (!started || tmr) return; tmr = setTimeout(function () { tmr = null; run(); }, 150); }
+  var tmr = null, lastRun = 0;
+  /* v75: sayfa oturduktan sonra tam tarama en sik 600 ms'de bir (eskiden her resim yuklemesi / DOM degisikliginde 150 ms'de bir
+     ~60 ms'lik tarama calisiyordu; zayif bilgisayarda urun sayfasi saniyelerce donuyordu) */
+  function schedule() {
+    if (!started || tmr) return;
+    var ready = document.documentElement.classList.contains('bg-ready');
+    var wait = ready ? Math.max(250, 600 - (Date.now() - lastRun)) : 150;
+    tmr = setTimeout(function () { tmr = null; lastRun = Date.now(); run(); }, wait);
+  }
   var started = false;
   /* acilis ekrani: sayfa hazir olur olmaz kalkar (ana sayfa: ust blok, urun sayfasi: urun duzeni; digerleri hemen) */
   function isProd() { var s = document.querySelectorAll('script[type="application/ld+json"]'); for (var i = 0; i < s.length; i++) if (/"@type"\s*:\s*"Product"/.test(s[i].textContent)) return true; return false; }
@@ -1288,7 +1295,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   if (document.readyState !== 'loading') setTimeout(start, 150); else document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 150); });
   window.addEventListener('load', function () { setTimeout(start, 200); });
   setTimeout(start, 6000);
-  document.addEventListener('load', function (ev) { if (ev.target && ev.target.tagName === 'IMG') schedule(); }, true);
+  document.addEventListener('load', function (ev) { if (ev.target && ev.target.tagName === 'IMG' && !document.documentElement.classList.contains('bg-ready')) schedule(); }, true);
   new MutationObserver(function (muts) {
     for (var i = 0; i < muts.length; i++) {
       var n = muts[i].target;
