@@ -3043,6 +3043,10 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '.bg26-cart-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}',
     '.bg26-cart-h b{font:700 13.5px/1.3 Manrope,sans-serif;color:#F2F0EB}.bg26-cart-h small{font:600 11.5px/1.3 Manrope,sans-serif;color:#E2C285}',
     '.bg26-cart-n{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#1B1912;border:1px solid #3A3426;color:#E2C285;font:600 12px/1.4 Manrope,sans-serif}',
+    /* v78: 3+ kaplamada %30 hatirlatmasi daha belirgin: buyuk yazi + ilerleme cubugu */
+    '.bg26-up{display:block;font:600 13.5px/1.4 Manrope,sans-serif;color:#F2F0EB}.bg26-up b{color:#E2C285}',
+    '.bg26-bar{display:block;height:6px;border-radius:6px;background:#2A2720;margin:8px 0 6px;overflow:hidden}.bg26-bar i{display:block;height:100%;background:linear-gradient(90deg,#B8913F,#E2C285);border-radius:6px}',
+    '.bg26-sm{display:block;font:600 11px/1.3 Manrope,sans-serif;color:#A9A59D}',
     '.bg26-cart-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
     '.bg26-cart-g a{display:flex;gap:8px;align-items:center;padding:6px;border:1px solid #232227;border-radius:10px;background:#18181A;text-decoration:none;color:#F2F0EB}',
     '.bg26-cart-g a:hover{border-color:#C9A45C}',
@@ -3370,7 +3374,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     if (box && box.getAttribute('data-sig') === sig) return;
     if (!box) { box = document.createElement('div'); box.className = 'bg26-cart'; }
     box.setAttribute('data-sig', sig);
-    var note = window.BG_YS ? (n >= 3 ? '✓ Yıl sonu: 3+ kaplamada %30 indirim ödemede uygulanır' : '✓ %25 yıl sonu indirimi ödemede uygulanır · 3. kaplamada %30') : n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
+    var note = window.BG_YS ? (n >= 3 ? '✓ Yıl sonu: 3+ kaplamada <b>%30 indirim</b> ödemede uygulanır' : '<span class="bg26-up"><b>' + (3 - n) + ' kaplama daha</b> ekle, sepetin tamamında <b>%30 indirim</b> açılsın</span><span class="bg26-bar"><i style="width:' + Math.round(n / 3 * 100) + '%"></i></span><span class="bg26-sm">Şu an %25 uygulanıyor · ' + n + '/3 kaplama</span>') : n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
     box.innerHTML = '<div class="bg26-cart-h"><b>Setini tamamla</b><small>' + esc(DSLUG[ds]) + ' deseniyle</small></div><div class="bg26-cart-n">' + note + '</div>' +
       (rec.length ? '<div class="bg26-cart-g">' + rec.map(function(c){ return '<a href="/' + c.s + '?desen=' + ds + '"><span class="im"><img loading="lazy" ' + tattr(c, ds) + ' alt="' + esc(c.b + ' ' + c.m) + ' kaplama"></span><span><span class="n">' + esc(c.b + ' ' + c.m) + '</span><span class="p">' + fmt(c.p) + '</span></span></a>'; }).join('') + '</div>' : '');
     if (box.parentElement !== root) root.insertBefore(box, foot);
@@ -7015,12 +7019,17 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   }
   /* urun sayfasi kampanya kutusu: geri sayim */
   function cd() {
-    var b = document.querySelector('.bg-deal'); if (!b || !window.BG_YS) return;
-    var e = b.querySelector('.bg-kis-cd'); if (!e) { e = document.createElement('span'); e.className = 'bg-kis-cd'; b.appendChild(e); }
-    var ms = END - Date.now(); if (ms <= 0) { e.remove(); return; }
+    /* v78: sayfada iki .bg-deal var (biri gizli); yalniz ilkine yaziliyordu, geri sayim hic gorunmuyordu -> hepsine */
+    var B = document.querySelectorAll('.bg-deal'); if (!B.length || !window.BG_YS) return;
+    var ms = END - Date.now();
     var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
     var t = 'Kampanyanın bitmesine <em>' + (d ? d + ' gün ' + h + ' saat' : h + ' saat ' + m + ' dk') + '</em> kaldı';
-    if (e.innerHTML !== t) e.innerHTML = t;
+    for (var i = 0; i < B.length; i++) {
+      var b = B[i], e = b.querySelector('.bg-kis-cd');
+      if (ms <= 0) { if (e) e.remove(); continue; }
+      if (!e) { e = document.createElement('span'); e.className = 'bg-kis-cd'; b.appendChild(e); }
+      if (e.innerHTML !== t) e.innerHTML = t;
+    }
   }
   /* vitrin: kartin kenarlarinda seyrek altin isiltilar */
   function spark() {
@@ -7171,5 +7180,63 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   var q = 0;
   function sch() { if (q) return; q = 1; setTimeout(function () { q = 0; try { liste(); } catch (e) {} }, 250); }
   function go() { new MutationObserver(sch).observe(document.body, { childList: true, subtree: true }); sch(); }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+
+/* ===== 44_son_gunler.js ===== */
+/* v78: yil sonu kampanyasinin son gunleri.
+   1) Duyuru cubugu: "Yil sonu: ..." -> "Son N gün: ..." (15 Aralik 23:59 TR'ye kadar, her dakika guncellenir; son gun "Bugün son gün").
+   2) Yilbasi hediyesi notu: urun sayfasindaki kampanya kutusunda (.bg-deal) ve sepette, 24 Aralik'a kadar.
+      Gercek bilgi: siparisler 1-2 is gunu icinde kargoya veriliyor. */
+(function () {
+  if (window.__bg44) return; window.__bg44 = 1;
+  var END = Date.UTC(2026, 11, 15, 20, 59, 59);      /* 15 Aralik 23:59:59 TR */
+  var GIFT_END = Date.UTC(2026, 11, 24, 20, 59, 59); /* 24 Aralik 23:59:59 TR (kargo suresi payi) */
+  var css =
+    '.bg44-gift{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed #3A3426;font:600 12px/1.4 Manrope,sans-serif;color:#E2C285}' +
+    '.bg44-gift svg{flex:none;width:16px;height:16px;margin-top:1px}' +
+    '.bg44-gift span{color:#D8D4CB;font-weight:500}.bg44-gift b{color:#E2C285;font-weight:700}' +
+    '.bg26-cart .bg44-gift{margin:0 0 10px;padding:0;border:0}';
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>';
+
+  function trDay(t) { return Math.floor((t + 3 * 36e5) / 864e5); }   /* TR takvim gunu */
+  function kalan() { var now = Date.now(); if (now > END) return -1; return trDay(END) - trDay(now) + 1; }
+
+  function ann() {
+    var n = kalan(); if (n < 1) return;
+    var lab = n === 1 ? 'Bugün son gün' : 'Son ' + n + ' gün';
+    var L = document.querySelectorAll('.bg-kis-ann');
+    for (var i = 0; i < L.length; i++) {
+      var e = L[i]; if (e.children.length) continue;
+      var o = e.getAttribute('data-bg44');
+      if (!o) {
+        var t = (e.textContent || '').trim(); if (!/^Yıl sonu:/.test(t)) continue;
+        if (e.getBoundingClientRect().top + scrollY > 60) continue;   /* yalniz en ustteki duyuru cubugu */
+        o = t; e.setAttribute('data-bg44', o);
+      }
+      var nt = o.replace(/^Yıl sonu:\s*/, lab + ': ');
+      if (e.textContent !== nt) e.textContent = nt;
+    }
+  }
+  function gift() {
+    if (Date.now() > GIFT_END) return;
+    var html = ICON + '<div><b>Yılbaşı hediyesi mi?</b> <span>Siparişin 1–2 iş gününde kargoya verilir. Yılbaşına yetişmesi için erken sipariş ver.</span></div>';
+    var D = document.querySelectorAll('.bg-deal');   /* sayfada birden fazla (biri gizli) */
+    for (var i = 0; i < D.length; i++) {
+      var g = D[i].querySelector('.bg44-gift');
+      if (!g) { g = document.createElement('div'); g.className = 'bg44-gift'; g.innerHTML = html; D[i].appendChild(g); }
+      else if (g.nextElementSibling) D[i].appendChild(g);   /* geri sayimin altinda kalsin */
+    }
+    var c = document.querySelector('.bg26-cart');
+    if (c && !c.querySelector('.bg44-gift')) {
+      var n = c.querySelector('.bg26-cart-n');
+      if (n) { var h = document.createElement('div'); h.className = 'bg44-gift'; h.innerHTML = ICON + '<div><b>Yılbaşı hediyesi:</b> <span>1–2 iş gününde kargoya verilir.</span></div>'; n.parentNode.insertBefore(h, n.nextSibling); }
+    }
+  }
+  function run() { try { ann(); } catch (e) {} try { gift(); } catch (e) {} }
+  var q = 0;
+  function sch() { if (q) return; q = 1; setTimeout(function () { q = 0; run(); }, 300); }
+  function go() { run(); new MutationObserver(sch).observe(document.body, { childList: true, subtree: true }); setInterval(run, 60000); }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
