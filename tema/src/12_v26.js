@@ -400,6 +400,10 @@
     '.bg26-cart-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}',
     '.bg26-cart-h b{font:700 13.5px/1.3 Manrope,sans-serif;color:#F2F0EB}.bg26-cart-h small{font:600 11.5px/1.3 Manrope,sans-serif;color:#E2C285}',
     '.bg26-cart-n{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#1B1912;border:1px solid #3A3426;color:#E2C285;font:600 12px/1.4 Manrope,sans-serif}',
+    /* v78: 3+ kaplamada %30 hatirlatmasi daha belirgin: buyuk yazi + ilerleme cubugu */
+    '.bg26-up{display:block;font:600 13.5px/1.4 Manrope,sans-serif;color:#F2F0EB}.bg26-up b{color:#E2C285}',
+    '.bg26-bar{display:block;height:6px;border-radius:6px;background:#2A2720;margin:8px 0 6px;overflow:hidden}.bg26-bar i{display:block;height:100%;background:linear-gradient(90deg,#B8913F,#E2C285);border-radius:6px}',
+    '.bg26-sm{display:block;font:600 11px/1.3 Manrope,sans-serif;color:#A9A59D}',
     '.bg26-cart-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}',
     '.bg26-cart-g a{display:flex;gap:8px;align-items:center;padding:6px;border:1px solid #232227;border-radius:10px;background:#18181A;text-decoration:none;color:#F2F0EB}',
     '.bg26-cart-g a:hover{border-color:#C9A45C}',
@@ -727,7 +731,7 @@
     if (box && box.getAttribute('data-sig') === sig) return;
     if (!box) { box = document.createElement('div'); box.className = 'bg26-cart'; }
     box.setAttribute('data-sig', sig);
-    var note = window.BG_YS ? (n >= 3 ? '✓ Yıl sonu: 3+ kaplamada %30 indirim ödemede uygulanır' : '✓ %25 yıl sonu indirimi ödemede uygulanır · 3. kaplamada %30') : n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
+    var note = window.BG_YS ? (n >= 3 ? '✓ Yıl sonu: 3+ kaplamada <b>%30 indirim</b> ödemede uygulanır' : '<span class="bg26-up"><b>' + (3 - n) + ' kaplama daha</b> ekle, sepetin tamamında <b>%30 indirim</b> açılsın</span><span class="bg26-bar"><i style="width:' + Math.round(n / 3 * 100) + '%"></i></span><span class="bg26-sm">Şu an %25 uygulanıyor · ' + n + '/3 kaplama</span>') : n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
     box.innerHTML = '<div class="bg26-cart-h"><b>Setini tamamla</b><small>' + esc(DSLUG[ds]) + ' deseniyle</small></div><div class="bg26-cart-n">' + note + '</div>' +
       (rec.length ? '<div class="bg26-cart-g">' + rec.map(function(c){ return '<a href="/' + c.s + '?desen=' + ds + '"><span class="im"><img loading="lazy" ' + tattr(c, ds) + ' alt="' + esc(c.b + ' ' + c.m) + ' kaplama"></span><span><span class="n">' + esc(c.b + ' ' + c.m) + '</span><span class="p">' + fmt(c.p) + '</span></span></a>'; }).join('') + '</div>' : '');
     if (box.parentElement !== root) root.insertBefore(box, foot);

@@ -160,12 +160,17 @@
   }
   /* urun sayfasi kampanya kutusu: geri sayim */
   function cd() {
-    var b = document.querySelector('.bg-deal'); if (!b || !window.BG_YS) return;
-    var e = b.querySelector('.bg-kis-cd'); if (!e) { e = document.createElement('span'); e.className = 'bg-kis-cd'; b.appendChild(e); }
-    var ms = END - Date.now(); if (ms <= 0) { e.remove(); return; }
+    /* v78: sayfada iki .bg-deal var (biri gizli); yalniz ilkine yaziliyordu, geri sayim hic gorunmuyordu -> hepsine */
+    var B = document.querySelectorAll('.bg-deal'); if (!B.length || !window.BG_YS) return;
+    var ms = END - Date.now();
     var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
     var t = 'Kampanyanın bitmesine <em>' + (d ? d + ' gün ' + h + ' saat' : h + ' saat ' + m + ' dk') + '</em> kaldı';
-    if (e.innerHTML !== t) e.innerHTML = t;
+    for (var i = 0; i < B.length; i++) {
+      var b = B[i], e = b.querySelector('.bg-kis-cd');
+      if (ms <= 0) { if (e) e.remove(); continue; }
+      if (!e) { e = document.createElement('span'); e.className = 'bg-kis-cd'; b.appendChild(e); }
+      if (e.innerHTML !== t) e.innerHTML = t;
+    }
   }
   /* vitrin: kartin kenarlarinda seyrek altin isiltilar */
   function spark() {
