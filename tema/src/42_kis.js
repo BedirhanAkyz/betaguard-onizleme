@@ -5,7 +5,10 @@
   var SRC = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@__SITE__/img/site/kis-logo.webp';
   var css = 'img[data-bg-kislogo]{height:82px!important;width:auto!important;max-width:none!important;object-fit:contain!important;margin:-16px 0 -12px -6px!important}' +
     '@media (max-width:760px){img[data-bg-kislogo]{height:52px!important;margin:-9px 0 -7px -4px!important}}' +
-    '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6}html.bg-kar #app{position:relative;z-index:1}' +
+    '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.6}html.bg-kar body{background-color:transparent!important}' +
+    /* v77: #app'e z-index:1 vermek ikas'in arama/sepet/menu panellerini #app icine hapsediyordu; urun galerisi, desen paneli,
+       isiklar ve WhatsApp butonu (body'de, #app disinda) panellerin USTUNE cikiyordu (mobilde sepet/arama arkada kaliyordu).
+       Kar artik z-index:-1 ile sayfanin arkasinda; body zemini seffaf, koyu zemin html'de. */
     '@media (prefers-reduced-motion:reduce){#bg-kar{display:none}}';
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
