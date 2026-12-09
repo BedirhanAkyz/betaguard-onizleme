@@ -6860,7 +6860,10 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   var SRC = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@53ba6cabf775179045bad32255ed340340acd3be/img/site/kis-logo.webp';
   var css = 'img[data-bg-kislogo]{height:82px!important;width:auto!important;max-width:none!important;object-fit:contain!important;margin:-16px 0 -12px -6px!important}' +
     '@media (max-width:760px){img[data-bg-kislogo]{height:52px!important;margin:-9px 0 -7px -4px!important}}' +
-    '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6}html.bg-kar #app{position:relative;z-index:1}' +
+    '#bg-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.6}html.bg-kar body{background-color:transparent!important}' +
+    /* v77: #app'e z-index:1 vermek ikas'in arama/sepet/menu panellerini #app icine hapsediyordu; urun galerisi, desen paneli,
+       isiklar ve WhatsApp butonu (body'de, #app disinda) panellerin USTUNE cikiyordu (mobilde sepet/arama arkada kaliyordu).
+       Kar artik z-index:-1 ile sayfanin arkasinda; body zemini seffaf, koyu zemin html'de. */
     '@media (prefers-reduced-motion:reduce){#bg-kar{display:none}}';
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
@@ -7137,4 +7140,36 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   /* v75: degisiklik basina degil, kare basina en fazla bir kez (logo/ann yerlesim olcuyor; yuklemede yuzlerce kez zorunlu layout) */
   var moQ = 0;
   new MutationObserver(function () { if (moQ) return; moQ = 1; requestAnimationFrame(function () { moQ = 0; logo(); ann(); capsSoon(); exSoon(); }); }).observe(document.documentElement, { subtree: true, childList: true });
+})();
+
+/* ===== 43_mobil.js ===== */
+/* v77: mobil duzeltmeler.
+   1) Arama/sepet panelindeki urun kartlari hover'da ikas'in acik gri zeminine (#F2F2F2) donuyordu, beyaz yazi kayboluyordu
+      (mobilde dokununca takili kalan hover). Koyu zemin + altin kenar.
+   3) Cerez seridi (z-index 2) urun galerisi/desen paneli (z 5) altinda kaliyor, yari saydam zemininden desenler okunuyordu.
+   2) Kisa ekranli telefonlarda sepet cekmecesinde "Setini tamamla" blogu yer kapliyor, sepetteki urun listesi ~110px'e
+      sikisiyordu (adet/sil dugmeleri gorunmuyordu). Kisa ekranda tavsiye 2 urune iner, liste en az 150px kalir. */
+(function () {
+  if (window.__bg43) return; window.__bg43 = 1;
+  var css =
+    '.bg-ck{z-index:9980!important}.bg-ck>div{background:#0E0E0F!important;border:1px solid #2A2720!important}' +
+    '.bgovtop [class*="group_"]:hover{background-color:#18181A!important}' +
+    '.bgovtop [class*="group_"]:hover *{color:inherit}' +
+    '@media (max-width:760px) and (max-height:860px){' +
+      '.bg26-cart-g>a:nth-child(n+3){display:none!important}' +
+      '.bg26-cart{padding-top:10px!important;padding-bottom:10px!important}' +
+    '}' +
+    '@media (max-width:760px){.bgovtop .bg26-cart{flex:none!important}}';
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+
+  /* sepet listesi kapsayicisi (bg26-cart'tan hemen onceki kaydirilabilir kutu) cok kuculmesin */
+  function liste() {
+    var c = document.querySelector('.bg26-cart'); if (!c || window.innerWidth > 760) return;
+    var p = c.previousElementSibling;
+    if (p && !p.hasAttribute('data-bg-sl') && getComputedStyle(p).overflowY === 'auto') { p.setAttribute('data-bg-sl', ''); p.style.minHeight = '150px'; }
+  }
+  var q = 0;
+  function sch() { if (q) return; q = 1; setTimeout(function () { q = 0; try { liste(); } catch (e) {} }, 250); }
+  function go() { new MutationObserver(sch).observe(document.body, { childList: true, subtree: true }); sch(); }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
