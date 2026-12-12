@@ -10,7 +10,7 @@
   var PICK = ['sony-alpha-a7-iv-kaplama', 'sony-fe-24-70mm-f2-8-gm-ii-lens-kaplama', 'dji-mini-5-pro-kaplama', 'sony-fx3-kaplama',
     'canon-eos-r6-mark-iii-kaplama', 'dji-osmo-pocket-4-kaplama', 'dji-rs-5-kaplama', 'insta360-x5-kaplama'];
   var st = document.createElement('style'); st.id = 'bg-arama';
-  st.textContent = '.bg-ara-ph{color:#F2F0EB!important;opacity:.85}.bg-ara-hide{display:none!important}.bg-ara-g{background:transparent!important}.bg-ara-all{background:#C9A45C!important;cursor:pointer}.bg-ara-all,.bg-ara-all *{color:#0E0E0F!important;font-weight:700}.bg-ara-dn{font:600 11px/1.2 Manrope,sans-serif;letter-spacing:.02em;color:#C9A45C;margin-top:-2px}';
+  st.textContent = '.bg-ara-ph{color:#F2F0EB!important;opacity:.85}.bg-ara-hide{display:none!important}.bg-ara-g{background:transparent!important}.bg-ara-all{background:#C9A45C!important;cursor:pointer;margin-top:20px!important;margin-bottom:24px!important}.bg-ara-all,.bg-ara-all *{color:#0E0E0F!important;font-weight:700}.bg-ara-dn{font:600 11px/1.2 Manrope,sans-serif;letter-spacing:.02em;color:#C9A45C;margin-top:-2px}';
   (document.head || document.documentElement).appendChild(st);
   function fmt(n) { return Number(n).toLocaleString('tr-TR') + ' ₺'; }
   function run() {
@@ -28,7 +28,9 @@
     var grid0 = ov.__bgGrid; if (!grid0 || !grid0.parentElement) { if (!anchors.length) return; grid0 = ov.__bgGrid = anchors[0].parentElement.parentElement; }
     var grids = []; anchors.forEach(function (a) { var g = a.parentElement && a.parentElement.parentElement; if (g && grids.indexOf(g) < 0) grids.push(g); });
     var mine = ov.querySelector('.bg-ara-grid');
-    if (!mine) { mine = grid0.cloneNode(false); mine.classList.add('bg-ara-grid'); mine.removeAttribute('id'); grid0.parentElement.appendChild(mine); }
+    if (!mine) { mine = grid0.cloneNode(false); mine.classList.add('bg-ara-grid'); mine.removeAttribute('id'); }
+    /* v79: kendi izgaramiz ikas izgarasinin hemen arkasinda, "Tumunu Gor" dugmesinin ustunde durur */
+    if (mine.parentElement !== grid0.parentElement || mine.previousElementSibling !== grid0) grid0.parentElement.insertBefore(mine, grid0.nextSibling);
     /* v50: yazilan aramada ikas'in siralamasi yerine model adina gore alaka sirasi ("canon r" -> EOS R ilk) */
     var q = inp.value.trim(), list = null, pats = null, S = window.__bg26 && window.__bg26.search;
     function picks() { return PICK.map(function (s) { return B.BYSLUG[s]; }).filter(Boolean); }
