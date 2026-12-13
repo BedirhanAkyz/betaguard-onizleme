@@ -18,7 +18,7 @@ import os, re, subprocess, sys, tempfile
 
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNIP = 'tema/ikas-snippet/guncel.html'
-TRAILER = ('\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n'
+TRAILER = ('\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
            'Claude-Session: https://claude.ai/code/session_01DfCkmKuhxuJvVy6au2jVsJ\n')
 
 
