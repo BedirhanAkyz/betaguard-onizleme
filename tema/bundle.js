@@ -5497,18 +5497,28 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var btn = e.target.closest && e.target.closest('[data-bg-pcart]'); if (!btn || !isProd()) return;
     if (/tükendi/i.test(btn.textContent) && !/sepete ekle/i.test(btn.textContent)) return;
     var before = count(), ci = cartIcon();
-    if (!RM) {
+    /* v80: "Sepete eklendi" yalniz sepet sayisi gercekten artinca; artmazsa uyari (once tik her tiklamada cikiyordu) */
+    function flash(msg, bad) {
+      if (RM && !bad) return;
       if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
       var ok = btn.querySelector('.bga-ok');
-      if (!ok) { ok = document.createElement('div'); ok.className = 'bga-ok'; ok.setAttribute('aria-hidden', 'true'); ok.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sepete eklendi'; btn.appendChild(ok); }
-      ok.classList.remove('on'); void ok.offsetWidth; ok.classList.add('on'); clearTimeout(ok._t); ok._t = setTimeout(function () { ok.classList.remove('on'); }, 1500);
+      if (!ok) { ok = document.createElement('div'); ok.className = 'bga-ok'; ok.setAttribute('aria-hidden', 'true'); btn.appendChild(ok); }
+      ok.innerHTML = bad ? msg : '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + msg;
+      ok.classList.toggle('bga-bad', !!bad);
+      ok.classList.remove('on'); void ok.offsetWidth; ok.classList.add('on'); clearTimeout(ok._t); ok._t = setTimeout(function () { ok.classList.remove('on'); }, bad ? 2600 : 1500);
     }
-    /* sepet sayisi guncellenince: ikon nabzi + cubuk; sayi bulunamazsa bu sayfadaki eklemeleri say */
+    function drawerOpen() { return [].some.call(document.querySelectorAll('div,span,p,h2,h3'), function (x) { if (x.children.length || !/^Alışveriş Sepetim/.test(x.textContent.trim())) return false; var r = x.getBoundingClientRect(); return r.width > 0 && r.right > 0 && r.left < innerWidth && getComputedStyle(x).visibility !== 'hidden'; }); }
+    var wasOpen = drawerOpen();
     var t0 = Date.now();
     (function wait() {
       var now = count();
-      if (now !== null && before !== null && now > before) { done(now); return; }
-      if (Date.now() - t0 > 2500) { var c3 = count(); if (c3 === null) { local++; done(local); } else if (c3 > 0) done(c3); return; }
+      if ((now !== null && before !== null && now > before) || (!wasOpen && drawerOpen())) { flash('Sepete eklendi'); done(now !== null ? now : (count() || 1)); return; }
+      if (Date.now() - t0 > 4000) {
+        var c3 = count();
+        if (c3 === null || before === null) { flash('Sepete eklendi'); local++; done(c3 === null ? local : c3); }
+        else flash('Sepete eklenemedi, tekrar dene', 1);
+        return;
+      }
       setTimeout(wait, 120);
     })();
     function done(n) {
