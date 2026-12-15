@@ -3,11 +3,16 @@
    900 px altinda ustte cihazlar, altta metin. Oturum basina bir kez; odeme/hesap/sepet sayfalarinda gosterilmez.
    Onizleme: adrese ?yilsonu eklenince tarih ve oturum kosulu aranmaz. */
 (function () {
-  var force = /[?&#]yilsonu\b/.test(location.search + location.hash);
+  var force = /[?&#](yilsonu|songun)\b/.test(location.search + location.hash);
   if ((!window.BG_YS && !force) || window.__bgYsPop) return; window.__bgYsPop = 1;
   if (/^\/(checkout|account|cart)/.test(location.pathname)) return;
   if (window.innerHeight < 440) return; /* cok basik ekran (yatay telefon): kart sigmaz, sonraki sayfada denenir */
-  var KEY = 'bg_ys_pop';
+  /* v81: son gun modu (15 Aralik TR): baslik "Bugün son gün", canli geri sayim; bugun herkes bir kez daha gorur */
+  var END = Date.UTC(2026, 11, 15, 20, 59, 59);
+  function trDay(t) { return Math.floor((t + 3 * 36e5) / 864e5); }
+  var SG = (Date.now() <= END && trDay(Date.now()) === trDay(END)) || /[?&#]songun\b/.test(location.search + location.hash);
+  function hms() { var r = Math.max(0, END - Date.now()), h = Math.floor(r / 36e5), m = Math.floor(r % 36e5 / 6e4), sc = Math.floor(r % 6e4 / 1e3); return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc; }
+  var KEY = SG ? 'bg_ys_pop_sg' : 'bg_ys_pop';
   if (!force) { try { if (sessionStorage.getItem(KEY)) return; } catch (e) {} }
   var B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@__SITE__/img/site/yilsonu-';
   var EZ = 'cubic-bezier(.2,.8,.2,1)';
@@ -29,6 +34,9 @@
     'html .bgys .bgys-b:focus-visible{outline:2px solid #F2F0EB!important;outline-offset:3px!important;border-radius:999px}' +
     'html .bgys .bgys-x:focus-visible{outline:2px solid #F2F0EB!important;outline-offset:3px!important;border-radius:50%}' +
     '.bgys-d{margin-top:1.05em;font-size:.95em;line-height:1.4;color:#A3A09A}' +
+    '.bgys-cd{display:block;margin-bottom:.2em;color:#F2F0EB;font-weight:600}.bgys-cd b{color:#E2C285;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}' +
+    '.bgys-sg{display:inline-flex;align-items:center;gap:.45em}.bgys-sg i{width:.55em;height:.55em;border-radius:50%;background:#E5484D;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:bgysPulse 1.4s ease-out infinite}' +
+    '@keyframes bgysPulse{to{box-shadow:0 0 0 .7em rgba(229,72,77,0)}}' +
     '.bgys-st{position:absolute;left:29.69em;top:4.53em;width:42.31em;aspect-ratio:677/498.5;pointer-events:none}' +
     '.bgys-st img{position:absolute;display:block;max-width:none;border:0;-webkit-user-select:none;user-select:none}' +
     '.bgys-g{left:0;top:0;width:100%;height:100%}' +
@@ -77,14 +85,14 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var el = document.createElement('div'); el.className = 'bgys';
     el.innerHTML =
-      '<div class="bgys-c" role="dialog" aria-modal="true" tabindex="-1" aria-label="Yıl sonu indirimi: tüm kaplamalarda yüzde 25, 3 ve üzeri kaplamada yüzde 30">' +
+      '<div class="bgys-c" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + (SG ? 'Bugün son gün. ' : '') + 'Yıl sonu indirimi: tüm kaplamalarda yüzde 25, 3 ve üzeri kaplamada yüzde 30">' +
         '<div class="bgys-t">' +
-          '<div class="bgys-l">Yıl sonu indirimi</div>' +
+          (SG ? '<div class="bgys-l bgys-sg"><i></i>Bugün son gün</div>' : '<div class="bgys-l">Yıl sonu indirimi</div>') +
           '<div class="bgys-n">%25</div>' +
           '<div class="bgys-s">tüm kaplamalarda</div>' +
           '<div class="bgys-p">3+ kaplamada %30</div>' +
           '<button type="button" class="bgys-b">Alışverişe başla</button>' +
-          '<div class="bgys-d">1–15 Aralık. <span>İndirim sepette otomatik uygulanır.</span></div>' +
+          (SG ? '<div class="bgys-d"><span class="bgys-cd">Bitmesine <b>' + hms() + '</b> kaldı</span><span>Bu gece 23:59\'da bitiyor. İndirim sepette otomatik uygulanır.</span></div>' : '<div class="bgys-d">1–15 Aralık. <span>İndirim sepette otomatik uygulanır.</span></div>') +
         '</div>' +
         '<div class="bgys-st">' +
           '<img class="bgys-g" alt="Farklı desenlerde kaplanmış kamera, lens, gimbal ve aksiyon kameraları" src="' + B + 'sahne.webp" srcset="' + B + 'sahne-m.webp 800w, ' + B + 'sahne.webp 1354w" sizes="(max-width:899px) 84vw, 44vw">' +
@@ -100,6 +108,7 @@
       if (done) return; done = true;
       if (!force) { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
       root = el; last = document.activeElement;
+      if (SG) { var cdb = el.querySelector('.bgys-cd b'); var iv = setInterval(function () { if (!document.body.contains(el)) { clearInterval(iv); return; } if (cdb) cdb.textContent = hms(); }, 1000); }
       document.body.appendChild(el);
       document.addEventListener('keydown', onKey, true);
       requestAnimationFrame(function () { requestAnimationFrame(function () {

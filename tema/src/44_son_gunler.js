@@ -20,6 +20,8 @@
   function ann() {
     var n = kalan(); if (n < 1) return;
     var lab = n === 1 ? 'Bugün son gün' : 'Son ' + n + ' gün';
+    var clk = '';
+    if (n === 1) { var r = Math.max(0, END - Date.now()), h = Math.floor(r / 36e5), m = Math.floor(r % 36e5 / 6e4), sc = Math.floor(r % 6e4 / 1e3); clk = ' · ' + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc; }
     var L = document.querySelectorAll('.bg-kis-ann');
     for (var i = 0; i < L.length; i++) {
       var e = L[i]; if (e.children.length) continue;
@@ -29,7 +31,7 @@
         if (e.getBoundingClientRect().top + scrollY > 60) continue;   /* yalniz en ustteki duyuru cubugu */
         o = t; e.setAttribute('data-bg44', o);
       }
-      var nt = o.replace(/^Yıl sonu:\s*/, lab + ': ');
+      var nt = o.replace(/^Yıl sonu:\s*/, lab + ': ') + clk;
       if (e.textContent !== nt) e.textContent = nt;
     }
   }
@@ -51,6 +53,6 @@
   function run() { try { ann(); } catch (e) {} try { gift(); } catch (e) {} }
   var q = 0;
   function sch() { if (q) return; q = 1; setTimeout(function () { q = 0; run(); }, 300); }
-  function go() { run(); new MutationObserver(sch).observe(document.body, { childList: true, subtree: true }); setInterval(run, 60000); }
+  function go() { run(); new MutationObserver(sch).observe(document.body, { childList: true, subtree: true }); setInterval(run, 60000); if (kalan() === 1) setInterval(function () { try { ann(); } catch (e) {} }, 1000); }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
