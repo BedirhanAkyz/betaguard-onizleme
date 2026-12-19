@@ -8,11 +8,11 @@
   if (/^\/(checkout|account|cart)/.test(location.pathname)) return;
   if (window.innerHeight < 440) return; /* cok basik ekran (yatay telefon): kart sigmaz, sonraki sayfada denenir */
   /* v81: son gun modu (15 Aralik TR): baslik "Bugün son gün", canli geri sayim; bugun herkes bir kez daha gorur */
-  var END = Date.UTC(2026, 11, 15, 20, 59, 59);
+  var END = Date.UTC(2026, 11, 27, 20, 59, 59);
   function trDay(t) { return Math.floor((t + 3 * 36e5) / 864e5); }
   var SG = (Date.now() <= END && trDay(Date.now()) === trDay(END)) || /[?&#]songun\b/.test(location.search + location.hash);
   function hms() { var r = Math.max(0, END - Date.now()), h = Math.floor(r / 36e5), m = Math.floor(r % 36e5 / 6e4), sc = Math.floor(r % 6e4 / 1e3); return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc; }
-  var KEY = SG ? 'bg_ys_pop_sg' : 'bg_ys_pop';
+  var KEY = SG ? 'bg_ys_pop2_sg' : 'bg_ys_pop2';
   if (!force) { try { if (sessionStorage.getItem(KEY)) return; } catch (e) {} }
   var B = 'https://cdn.jsdelivr.net/gh/BedirhanAkyz/betaguard-onizleme@__SITE__/img/site/yilsonu-';
   var EZ = 'cubic-bezier(.2,.8,.2,1)';
@@ -85,14 +85,14 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var el = document.createElement('div'); el.className = 'bgys';
     el.innerHTML =
-      '<div class="bgys-c" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + (SG ? 'Bugün son gün. ' : '') + 'Yıl sonu indirimi: tüm kaplamalarda yüzde 25, 3 ve üzeri kaplamada yüzde 30">' +
+      '<div class="bgys-c" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + (SG ? 'Bugün son gün. ' : '') + 'Yıl sonu indirimi uzatıldı: tüm kaplamalarda yüzde 20">' +
         '<div class="bgys-t">' +
-          (SG ? '<div class="bgys-l bgys-sg"><i></i>Bugün son gün</div>' : '<div class="bgys-l">Yıl sonu indirimi</div>') +
-          '<div class="bgys-n">%25</div>' +
+          (SG ? '<div class="bgys-l bgys-sg"><i></i>Bugün son gün</div>' : '<div class="bgys-l">Yoğun istek üzerine uzatıldı</div>') +
+          '<div class="bgys-n">%20</div>' +
           '<div class="bgys-s">tüm kaplamalarda</div>' +
-          '<div class="bgys-p">3+ kaplamada %30</div>' +
+          '<div class="bgys-p">20–27 Aralık</div>' +
           '<button type="button" class="bgys-b">Alışverişe başla</button>' +
-          (SG ? '<div class="bgys-d"><span class="bgys-cd">Bitmesine <b>' + hms() + '</b> kaldı</span><span>Bu gece 23:59\'da bitiyor. İndirim sepette otomatik uygulanır.</span></div>' : '<div class="bgys-d">1–15 Aralık. <span>İndirim sepette otomatik uygulanır.</span></div>') +
+          (SG ? '<div class="bgys-d"><span class="bgys-cd">Bitmesine <b>' + hms() + '</b> kaldı</span><span>Bu gece 23:59\'da bitiyor. İndirim sepette otomatik uygulanır.</span></div>' : '<div class="bgys-d">Tükenen desenler ön siparişte. <span>İndirim sepette otomatik uygulanır.</span></div>') +
         '</div>' +
         '<div class="bgys-st">' +
           '<img class="bgys-g" alt="Farklı desenlerde kaplanmış kamera, lens, gimbal ve aksiyon kameraları" src="' + B + 'sahne.webp" srcset="' + B + 'sahne-m.webp 800w, ' + B + 'sahne.webp 1354w" sizes="(max-width:899px) 84vw, 44vw">' +

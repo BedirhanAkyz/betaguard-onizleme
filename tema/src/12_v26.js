@@ -731,7 +731,7 @@
     if (box && box.getAttribute('data-sig') === sig) return;
     if (!box) { box = document.createElement('div'); box.className = 'bg26-cart'; }
     box.setAttribute('data-sig', sig);
-    var note = window.BG_YS ? (n >= 3 ? '✓ Yıl sonu: 3+ kaplamada <b>%30 indirim</b> ödemede uygulanır' : '<span class="bg26-up"><b>' + (3 - n) + ' kaplama daha</b> ekle, sepetin tamamında <b>%30 indirim</b> açılsın</span><span class="bg26-bar"><i style="width:' + Math.round(n / 3 * 100) + '%"></i></span><span class="bg26-sm">Şu an %25 uygulanıyor · ' + n + '/3 kaplama</span>') : n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
+    var note = window.BG_YS ? ('✓ Yıl sonu: tüm kaplamalarda <b>%20 indirim</b> ödemede uygulanır') : n >= 3 ? '✓ 3 kaplama: 500 ₺ indirim ödemede uygulanır' : n === 2 ? '✓ 250 ₺ indirim ödemede uygulanır · 3. kaplamada toplam 500 ₺' : 'Bir kaplama daha ekle, <b>250 ₺ indirim</b> kazan';
     box.innerHTML = '<div class="bg26-cart-h"><b>Setini tamamla</b><small>' + esc(DSLUG[ds]) + ' deseniyle</small></div><div class="bg26-cart-n">' + note + '</div>' +
       (rec.length ? '<div class="bg26-cart-g">' + rec.map(function(c){ return '<a href="/' + c.s + '?desen=' + ds + '"><span class="im"><img loading="lazy" ' + tattr(c, ds) + ' alt="' + esc(c.b + ' ' + c.m) + ' kaplama"></span><span><span class="n">' + esc(c.b + ' ' + c.m) + '</span><span class="p">' + fmt(c.p) + '</span></span></a>'; }).join('') + '</div>' : '');
     if (box.parentElement !== root) root.insertBefore(box, foot);

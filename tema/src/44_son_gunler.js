@@ -4,7 +4,7 @@
       Gercek bilgi: siparisler 1-2 is gunu icinde kargoya veriliyor. */
 (function () {
   if (window.__bg44) return; window.__bg44 = 1;
-  var END = Date.UTC(2026, 11, 15, 20, 59, 59);      /* 15 Aralik 23:59:59 TR */
+  var END = Date.UTC(2026, 11, 27, 20, 59, 59);      /* 15 Aralik 23:59:59 TR */
   var GIFT_END = Date.UTC(2026, 11, 24, 20, 59, 59); /* 24 Aralik 23:59:59 TR (kargo suresi payi) */
   var css =
     '.bg44-gift{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed #3A3426;font:600 12px/1.4 Manrope,sans-serif;color:#E2C285}' +

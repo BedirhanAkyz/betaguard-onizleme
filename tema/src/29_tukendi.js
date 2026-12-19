@@ -25,14 +25,20 @@
     '@keyframes bgAzP{50%{background:#E05A44}}',
     '@media (prefers-reduced-motion:reduce){.bg-pp-one.bg-az::after{animation:none}}',
     '.bg-az-note{margin:10px 0 0;padding:10px 14px;border:1px solid #C8412F;border-radius:12px;background:#1C1210;color:#F2EFEA;font:500 13px/1.5 Manrope,sans-serif}',
-    '.bg-az-note b{color:#F08A78}'
+    '.bg-az-note b{color:#F08A78}',
+    /* v84: on siparis desenleri (window.BG_ON, kargo tarihi window.BG_ON_T) */
+    '.bg-pp-one.bg-on{position:relative}',
+    '.bg-pp-one.bg-on::after{content:"Ön sipariş";position:absolute;left:50%;top:-7px;transform:translateX(-50%);padding:1px 6px;border-radius:999px;background:#E2C285;color:#141210;font:700 8.5px/1.4 Manrope,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 2px #0E0E0F}',
+    '.bg-on-note{margin:10px 0 0;padding:11px 14px;border:1px solid #E2C285;border-radius:12px;background:#1A1712;color:#F2EFEA;font:500 13px/1.5 Manrope,sans-serif}',
+    '.bg-on-note b{color:#E2C285}'
   ].join('');
   var st = document.createElement('style'); st.id = 'bg-tk'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 
   function azList() { var l = window.BG_AZ; return (Array.isArray(l) ? l : []).map(norm).filter(Boolean); }
+  function onList() { var l = window.BG_ON; return (Array.isArray(l) ? l : []).map(norm).filter(Boolean); }
   function run() {
-    var L = list(), Z = azList(), sel = null, azSel = null;
+    var L = list(), Z = azList(), O = onList(), sel = null, azSel = null, onSel = null;
     [].forEach.call(document.querySelectorAll('.bg-pp-one[title]'), function (b) {
       var out = L.indexOf(norm(b.getAttribute('title'))) > -1;
       if (out !== b.classList.contains('bg-tk')) b.classList.toggle('bg-tk', out);
@@ -40,6 +46,9 @@
       var az = !out && Z.indexOf(norm(b.getAttribute('title'))) > -1;
       if (az !== b.classList.contains('bg-az')) b.classList.toggle('bg-az', az);
       if (az && b.classList.contains('on')) azSel = b.getAttribute('title');
+      var po = !out && O.indexOf(norm(b.getAttribute('title'))) > -1;
+      if (po !== b.classList.contains('bg-on')) b.classList.toggle('bg-on', po);
+      if (po && b.classList.contains('on')) onSel = b.getAttribute('title');
     });
     var de = document.documentElement, has = de.classList.contains('bg-tk-sel');
     if (!!sel !== has) de.classList.toggle('bg-tk-sel', !!sel);
@@ -55,6 +64,12 @@
       var ah = '<b>' + azSel.replace(/[<>&"]/g, '') + '</b> deseninde son stoklar. Tükenmeden siparişini ver.';
       if (an.innerHTML !== ah) an.innerHTML = ah;
     } else if (an) an.remove();
+    var on = document.querySelector('.bg-on-note');
+    if (onSel && btn && !sel) {
+      if (!on) { on = document.createElement('div'); on.className = 'bg-on-note'; btn.insertAdjacentElement('afterend', on); }
+      var oh = '<b>' + onSel.replace(/[<>&"]/g, '') + '</b> ön siparişte. Siparişin <b>' + String(window.BG_ON_T || '24 Aralık').replace(/[<>&"]/g, '') + '</b>\'ta kargoya verilir. Sepetinde başka ürün varsa hepsi birlikte gönderilir.';
+      if (on.innerHTML !== oh) on.innerHTML = oh;
+    } else if (on) on.remove();
   }
   /* son guvenlik: tukenmis desen seciliyken sepete ekleme tiklamasini durdur */
   document.addEventListener('click', function (e) {

@@ -3,7 +3,7 @@
    Urun kartlari: indirimli fiyatin altinda kucuk saat satiri. Sepet/odeme ve popup haric. */
 (function () {
   if (window.__bg45) return; window.__bg45 = 1;
-  var END = Date.UTC(2026, 11, 15, 20, 59, 59);
+  var END = Date.UTC(2026, 11, 27, 20, 59, 59);
   if (!window.BG_YS || Date.now() > END) return;
   var css =
     '.bg45-cd{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font:600 13px/1.3 Manrope,sans-serif;color:#C8C4BC}' +

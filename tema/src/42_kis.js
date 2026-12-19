@@ -105,7 +105,7 @@
   addEventListener('resize', function () { if (gar) gar.__w = 0; garland(); });
 
   /* v69: menu altinda isik zinciri, kategori kartlarinda %25 etiketi, urun sayfasinda geri sayim, vitrinde altin isiltilar */
-  var END = Date.UTC(2026, 11, 15, 20, 59, 59);   /* 15 Aralik 23:59:59 TR */
+  var END = Date.UTC(2026, 11, 27, 20, 59, 59);   /* 27 Aralik 23:59:59 TR */
   var css3 = '.bg-kis-gar{position:absolute;z-index:3;pointer-events:none;height:30px}' +
     '.bg-kis-gar i{position:absolute;width:7px;height:10px;margin:-1px 0 0 -3.5px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 6px 1px var(--c),0 0 14px 3px var(--g);animation:bgKisTw var(--d) ease-in-out infinite alternate;animation-delay:var(--t)}' +
     '.bg-kis-gar i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3a3630}' +
@@ -155,7 +155,7 @@
       var e = L[i]; if (e.querySelector('.bg-kis-tag') || !e.closest('a[href]') || !e.querySelector('img')) continue;
       if (e.getBoundingClientRect().width < 120) continue;
       if (getComputedStyle(e).position === 'static') e.style.position = 'relative';
-      var t = document.createElement('span'); t.className = 'bg-kis-tag'; t.innerHTML = SF + '%25'; e.appendChild(t);
+      var t = document.createElement('span'); t.className = 'bg-kis-tag'; t.innerHTML = SF + '%20'; e.appendChild(t);
     }
   }
   /* urun sayfasi kampanya kutusu: geri sayim */

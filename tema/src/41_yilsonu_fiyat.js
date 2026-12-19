@@ -4,7 +4,7 @@
 (function () {
   var force = /[?&]ysfiyat\b/.test(location.search);
   if ((!window.BG_YS && !force) || window.__bgYsF) return; window.__bgYsF = 1;
-  var RATE = 0.75;
+  var RATE = 0.80;
   window.__bgYsP = function (n) { return Math.round(n * RATE); };
   function num(t) {
     t = String(t).trim(); var m;
