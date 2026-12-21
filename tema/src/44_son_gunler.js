@@ -5,7 +5,7 @@
 (function () {
   if (window.__bg44) return; window.__bg44 = 1;
   var END = Date.UTC(2026, 11, 27, 20, 59, 59);      /* 15 Aralik 23:59:59 TR */
-  var GIFT_END = Date.UTC(2026, 11, 24, 20, 59, 59); /* 24 Aralik 23:59:59 TR (kargo suresi payi) */
+  var GIFT_END = Date.UTC(2026, 11, 28, 9, 0, 0);    /* 28 Aralik 12:00 TR: Yilbasina yetismesi icin son siparis */
   var css =
     '.bg44-gift{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed #3A3426;font:600 12px/1.4 Manrope,sans-serif;color:#E2C285}' +
     '.bg44-gift svg{flex:none;width:16px;height:16px;margin-top:1px}' +
@@ -37,7 +37,7 @@
   }
   function gift() {
     if (Date.now() > GIFT_END) return;
-    var html = ICON + '<div><b>Yılbaşı hediyesi mi?</b> <span>Siparişin 1–2 iş gününde kargoya verilir. Yılbaşına yetişmesi için erken sipariş ver.</span></div>';
+    var html = ICON + '<div><b>Yılbaşına yetişsin:</b> <span><b>28 Aralık 12:00</b>\'ye kadar verilen siparişler stoktan 1–2 iş gününde kargoda.</span></div>';
     var D = document.querySelectorAll('.bg-deal');   /* sayfada birden fazla (biri gizli) */
     for (var i = 0; i < D.length; i++) {
       var g = D[i].querySelector('.bg44-gift');
@@ -47,7 +47,7 @@
     var c = document.querySelector('.bg26-cart');
     if (c && !c.querySelector('.bg44-gift')) {
       var n = c.querySelector('.bg26-cart-n');
-      if (n) { var h = document.createElement('div'); h.className = 'bg44-gift'; h.innerHTML = ICON + '<div><b>Yılbaşı hediyesi:</b> <span>1–2 iş gününde kargoya verilir.</span></div>'; n.parentNode.insertBefore(h, n.nextSibling); }
+      if (n) { var h = document.createElement('div'); h.className = 'bg44-gift'; h.innerHTML = ICON + '<div><b>Yılbaşına yetişsin:</b> <span>28 Aralık 12:00\'ye kadar sipariş ver, stoktan 1–2 iş gününde kargoda.</span></div>'; n.parentNode.insertBefore(h, n.nextSibling); }
     }
   }
   function run() { try { ann(); } catch (e) {} try { gift(); } catch (e) {} }
