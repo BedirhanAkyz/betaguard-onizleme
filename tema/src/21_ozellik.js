@@ -383,7 +383,7 @@
     function cur() { var pp = document.querySelector('.bg-pp'); var m = pp && /Desen:\s*([^\n]+)/.exec(pp.innerText || ''); var nm = m && m[1].trim(); for (var k in NAME) if (NAME[k] === nm) return k; var q = /[?&]desen=([a-z0-9-]+)/.exec(location.search); return q && NAME[q[1]] ? q[1] : 'line-black'; }
     function setP(s) {
       if (s === st.p) return; st.p = s;
-      o.style.setProperty('--g', ({ 'royal-gold': '201,164,92', 'line-red': '208,26,44', 'nexus-cyan': '31,181,201', 'tactical-green': '90,165,72', 'mono-white': '232,230,224', 'mono-orange': '226,98,10', 'hexagonal-red': '192,40,58', 'topografik-navy': '40,90,170' })[s] || '201,164,92');
+      o.style.setProperty('--g', ({ 'royal-gold': '201,164,92', 'line-red': '190,52,42', 'nexus-cyan': '31,181,201', 'tactical-green': '90,165,72', 'mono-white': '232,230,224', 'mono-orange': '226,98,10', 'hexagonal-red': '192,40,58', 'topografik-navy': '40,90,170' })[s] || '201,164,92');
       comp(d, s, 1000).then(function (c) { if (st.p !== s) return; if (st.c) wipe(cv, st.c, c, 1100, 1); else show(cv, c); st.c = c; });
       o.classList.remove('off'); back.style.display = 'none';
     }
