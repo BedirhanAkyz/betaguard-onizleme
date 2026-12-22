@@ -92,7 +92,7 @@
           '<div class="bgys-s">tüm kaplamalarda</div>' +
           '<div class="bgys-p">20–27 Aralık</div>' +
           '<button type="button" class="bgys-b">Alışverişe başla</button>' +
-          (SG ? '<div class="bgys-d"><span class="bgys-cd">Bitmesine <b>' + hms() + '</b> kaldı</span><span>Bu gece 23:59\'da bitiyor. İndirim sepette otomatik uygulanır.</span></div>' : '<div class="bgys-d">Tükenen desenler ön siparişte. <span>İndirim sepette otomatik uygulanır.</span></div>') +
+          (SG ? '<div class="bgys-d"><span class="bgys-cd">Bitmesine <b>' + hms() + '</b> kaldı</span><span>Bu gece 23:59\'da bitiyor. İndirim sepette otomatik uygulanır.</span></div>' : '<div class="bgys-d">Tükenen desenler yeniden stokta. <span>İndirim sepette otomatik uygulanır.</span></div>') +
         '</div>' +
         '<div class="bgys-st">' +
           '<img class="bgys-g" alt="Farklı desenlerde kaplanmış kamera, lens, gimbal ve aksiyon kameraları" src="' + B + 'sahne.webp" srcset="' + B + 'sahne-m.webp 800w, ' + B + 'sahne.webp 1354w" sizes="(max-width:899px) 84vw, 44vw">' +
