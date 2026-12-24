@@ -7446,13 +7446,13 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var w = wa();
     return '<div class="bgkr-g"><div><h1>Kargo ücreti</h1>' +
       '<p class="bgkr-d">Betaguard ekibiyle konuştuğun gönderinin kargo bedeli. Üzerine ayrıca kargo ücreti eklenmez.</p>' +
-      '<p class="bgkr-p">200 ₺</p><div class="bgkr-a"><button type="button" class="bgkr-b bgkr-k">Sepete ekle</button>' +
+      '<p class="bgkr-p">200 ₺</p><div class="bgkr-a"><button type="button" class="bgkr-b bgkr-k">Kargo ücretini öde</button>' +
       (w ? '<a class="bgkr-b bgkr-w" target="_blank" rel="noopener" href="' + w + '">WhatsApp’tan adresini yaz</a>' : '') + '</div></div>' +
       '<div class="bgkr-e" aria-hidden="true"><div class="bgkr-r t"><b>BETAGUARD</b><svg viewBox="0 0 40 40" fill="none" stroke="#1A1712" stroke-width="2.4" stroke-linejoin="round"><path d="M20 4 35 11.5v17L20 36 5 28.500v-17z"/><path d="M5 11.5 20 19l15-7.500M20 19v17M12.500 7.800l15 7.500v5"/></svg></div>' +
       '<div class="bgkr-r"><div><span>Gönderen</span><b>Betaguard, İzmir</b></div><div class="s"><span>Alıcı</span><b>Sen</b></div></div>' +
       '<div class="bgkr-r"><div><span>Kargo firması</span><b>Aras Kargo</b></div><div class="s"><span>Bedel</span><b>200 ₺</b></div></div>' +
       '<div class="bgkr-c"><svg viewBox="0 0 ' + x + ' 20" preserveAspectRatio="none" fill="#1A1712" shape-rendering="crispEdges">' + bars + '</svg></div></div></div>' +
-      '<ol class="bgkr-s"><li><h2>Ödemeni yap</h2><p>Kargo ücretini sepete ekle ve ödemeyi tamamla.</p></li>' +
+      '<ol class="bgkr-s"><li><h2>Ödemeni yap</h2><p>Kargo ücreti sepetine eklenir, ödemeyi oradan tamamlarsın.</p></li>' +
       '<li><h2>Adresini yaz</h2><p>Ödeme sayfası adres sormaz. Sipariş numaranı ve teslimat adresini WhatsApp’tan gönder.</p></li>' +
       '<li><h2>Paketin yola çıksın</h2><p>Gönderini hazırlayıp Aras Kargo’ya teslim ediyoruz.</p></li></ol>';
   }
@@ -7482,7 +7482,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
       H.classList.add('bg-krg');
       S.querySelector('.bgkr-k').addEventListener('click', function () {
         var n = native(), b = this; if (!n) return; n.click(); b.disabled = true; b.textContent = 'Ekleniyor…';
-        setTimeout(function () { b.disabled = false; b.textContent = 'Sepete ekle'; }, 2200);
+        setTimeout(function () { b.disabled = false; b.textContent = 'Kargo ücretini öde'; }, 2200);
       });
     }
   }
