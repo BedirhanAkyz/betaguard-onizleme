@@ -1,6 +1,6 @@
 /* v74: /kargo-ucreti sayfasi. Ozel musterilere gonderilen 200 TL'lik kargo odemesi icin sade odeme sayfasi.
    Temanin urun blogu gizlenir (sokulmez); "Sepete ekle" onun kendi dugmesine tiklar. Baska sayfaya gecilince her sey geri alinir.
-   Urun "dijital" oldugu icin odemede adres sorulmuyor: adres WhatsApp adiminda istenir. */
+   Urun fiziksel: teslimat adresi odeme sayfasinda alinir. Ikinci kargo ucreti ikas "Kargo dahil" kampanyasiyla sifirlanir. */
 (function () {
   if (window.__bgKargo) return; window.__bgKargo = 1;
   var D = document, H = D.documentElement;
@@ -38,20 +38,20 @@
   for (var i = 0; i < W.length; i++) { if (!(i % 2)) bars += '<rect x="' + x + '" width="' + W[i] + '" height="20"/>'; x += W[i]; }
   function wa() {
     var a = D.querySelector('a.bg-wa[href],a[href*="wa.me"],a[href*="api.whatsapp"]'), m = a && /(?:wa\.me\/|phone=)\+?(\d{10,15})/.exec(a.href);
-    return m ? 'https://wa.me/' + m[1] + '?text=' + encodeURIComponent('Merhaba, kargo ücretini ödedim.\nSipariş numaram: \nAd soyad: \nTeslimat adresi: ') : '';
+    return m ? 'https://wa.me/' + m[1] + '?text=' + encodeURIComponent('Merhaba, kargo ücreti hakkında sorum var: ') : '';
   }
   function html() {
     var w = wa();
     return '<div class="bgkr-g"><div><h1>Kargo ücreti</h1>' +
       '<p class="bgkr-d">Betaguard ekibiyle konuştuğun gönderinin kargo bedeli. Üzerine ayrıca kargo ücreti eklenmez.</p>' +
       '<p class="bgkr-p">200 ₺</p><div class="bgkr-a"><button type="button" class="bgkr-b bgkr-k">Kargo ücretini öde</button>' +
-      (w ? '<a class="bgkr-b bgkr-w" target="_blank" rel="noopener" href="' + w + '">WhatsApp’tan adresini yaz</a>' : '') + '</div></div>' +
+      (w ? '<a class="bgkr-b bgkr-w" target="_blank" rel="noopener" href="' + w + '">WhatsApp’tan sor</a>' : '') + '</div></div>' +
       '<div class="bgkr-e" aria-hidden="true"><div class="bgkr-r t"><b>BETAGUARD</b><svg viewBox="0 0 40 40" fill="none" stroke="#1A1712" stroke-width="2.4" stroke-linejoin="round"><path d="M20 4 35 11.5v17L20 36 5 28.500v-17z"/><path d="M5 11.5 20 19l15-7.500M20 19v17M12.500 7.800l15 7.500v5"/></svg></div>' +
       '<div class="bgkr-r"><div><span>Gönderen</span><b>Betaguard, İzmir</b></div><div class="s"><span>Alıcı</span><b>Sen</b></div></div>' +
       '<div class="bgkr-r"><div><span>Kargo firması</span><b>Aras Kargo</b></div><div class="s"><span>Bedel</span><b>200 ₺</b></div></div>' +
       '<div class="bgkr-c"><svg viewBox="0 0 ' + x + ' 20" preserveAspectRatio="none" fill="#1A1712" shape-rendering="crispEdges">' + bars + '</svg></div></div></div>' +
-      '<ol class="bgkr-s"><li><h2>Ödemeni yap</h2><p>Kargo ücreti sepetine eklenir, ödemeyi oradan tamamlarsın.</p></li>' +
-      '<li><h2>Adresini yaz</h2><p>Ödeme sayfası adres sormaz. Sipariş numaranı ve teslimat adresini WhatsApp’tan gönder.</p></li>' +
+      '<ol class="bgkr-s"><li><h2>Sepetine ekle</h2><p>Kargo ücreti sepetine eklenir, oradan ödeme sayfasına geçersin.</p></li>' +
+      '<li><h2>Adresini yaz ve öde</h2><p>Teslimat adresini ödeme sayfasında yazarsın. Paketin o adrese gönderilir.</p></li>' +
       '<li><h2>Paketin yola çıksın</h2><p>Gönderini hazırlayıp Aras Kargo’ya teslim ediyoruz.</p></li></ol>';
   }
   function native() {
