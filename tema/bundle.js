@@ -6835,6 +6835,8 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     if ((m = /^₺\s?([\d,]+)(?:\.(\d\d))?$/.exec(t))) return parseFloat(m[1].replace(/,/g, '') + (m[2] ? '.' + m[2] : ''));
     return NaN;
   }
+  /* v73: 'Kargo Ucreti' urunu (200 TL) kampanya disi; ikas'ta da haric tutuldu */
+  function haric(n) { return n === 200; }
   function fmt(n) { return Math.round(n).toLocaleString('tr-TR') + ' ₺'; }
   var css = 'html [data-ysn][data-ysn]{text-decoration:line-through!important;text-decoration-thickness:1.5px!important;text-decoration-color:rgba(163,160,154,.9)!important;color:#8E8A83!important;-webkit-text-fill-color:#8E8A83!important;white-space:nowrap}' +
     'html [data-ysn][data-ysn]::after{content:attr(data-ysn);display:inline-block;margin-left:.42em;text-decoration:none!important;color:#E2C285!important;-webkit-text-fill-color:#E2C285!important;font-weight:800}' +
@@ -6856,7 +6858,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var tx = (e.textContent || '').trim();
     if (!PR.test(tx)) { if (e.hasAttribute('data-ysn')) { e.removeAttribute('data-ysn'); e.removeAttribute('data-yso'); } return; }
     if (e.getAttribute('data-yso') === tx) return;
-    var n = num(tx); if (!(n > 0) || skip(e)) { e.removeAttribute('data-ysn'); return; }
+    var n = num(tx); if (!(n > 0) || haric(n) || skip(e)) { e.removeAttribute('data-ysn'); return; }
     e.setAttribute('data-yso', tx); e.setAttribute('data-ysn', fmt(n * RATE));
   }
   /* temanin kendi urettigi "fiyat + <small>" kaliplari: ilk metin dugumunu sar (React disi icerik) */
@@ -6864,7 +6866,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var t = e.firstChild; if (!t || t.nodeType !== 3) return;
     var full = t.nodeValue.trim(), m = /^(₺\s?[\d.,]+|[\d.,]+\s?₺)(\s*·.*)?$/.exec(full); if (!m) return;   /* v72: "2.000 ₺ · 39 desen" de */
     var tx = m[1], rest = m[2] || '';
-    var n = num(tx); if (!(n > 0) || skip(e)) return;
+    var n = num(tx); if (!(n > 0) || haric(n) || skip(e)) return;
     var w = document.createElement('span'); w.className = 'bg-kis-ys'; w.innerHTML = '<span class="ys-o">' + tx + '</span><span class="ys-n">' + fmt(n * RATE) + '</span>' + (rest ? '' : ' ');
     e.replaceChild(w, t);
     if (rest) { var r2 = document.createElement('span'); r2.className = 'ys-r'; r2.textContent = rest.replace(/^\s*·\s*/, ''); e.insertBefore(r2, w.nextSibling); }
