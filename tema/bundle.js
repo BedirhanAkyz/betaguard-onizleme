@@ -2880,7 +2880,21 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     return pats.length ? { pats: patSort(pats), rest: rest.join(' ') } : null;
   }
   /* -> { list: cihazlar, pats: desen araması ise desenler, blank: anlamli kelime yok } */
+  /* drone altinda uc alt tur: drone / gozluk / kumanda (sayfa cipleri, menu satirlari ve arama ayni ayrimi kullanir) */
+  var KINDS = { drone: ['Drone', 'Drone'], gozluk: ['Gözlük', 'Drone Gözlüğü'], kumanda: ['Kumanda', 'Drone Kumandası'] };
+  function kindOf(d){ return d.t !== 'D' ? '' : /Goggles/.test(d.m) ? 'gozluk' : /^RC|Remote Controller/.test(d.m) ? 'kumanda' : 'drone'; }
+  function tyOf(d){ var k = kindOf(d); return k ? KINDS[k][0] : TYPE[d.t]; }
+  /* "gozluk", "avata gozlugu", "dji kumanda royal gold": Turkce tur adi yazilinca o turun modelleri */
+  function kindQ(q, type){
+    if (type && type !== 'D') return null;
+    var k = '', rest = words(fold(q)).filter(function(w){ var m = /^(gozlu[kg]|goggle$)/.test(w) ? 'gozluk' : /^kumanda/.test(w) ? 'kumanda' : ''; if (m) k = k || m; return !m; });
+    if (!k) return null;
+    var all = ALL.filter(function(d){ return kindOf(d) === k; }).sort(function(a, b){ return yr(b) - yr(a); }), px = patQ(rest.join(' '), true), rs = px ? px.rest : rest.join(' ');
+    var l = rs && qtoks(rs, false).length ? find(rs, 'D').filter(function(d){ return kindOf(d) === k; }) : [];
+    return { list: l.length ? l : all, pats: px ? px.pats : null, rest: 'x' };
+  }
   function search(q, type){
+    var kq = kindQ(q, type); if (kq) return kq;
     if (!qtoks(q, false).length) return { list: [], pats: null, blank: true };
     var px = patQ(q, false);
     if (!px) { var l = find(q, type); if (l.length) return { list: l, pats: null }; px = patQ(q, true); }
@@ -3274,8 +3288,9 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var ci = catInfo(); if (!ci || !grid || document.querySelector('.bg26-chips')) return;
     var c = CATS[ci.k];
     var n = function(sl){ var t = sl ? ALL.filter(function(d){ return d.t === ci.k && c.subs.some(function(s){ return s[1] === sl && (d.b === s[0] || s[0] === 'DJI Osmo' && d.b === 'DJI'); }); }).length : ALL.filter(function(d){ return d.t === ci.k; }).length; return t; };
+    var kn = function(x){ return ALL.filter(function(d){ return kindOf(d) === x; }).length; };
     var bar = document.createElement('div'); bar.className = 'bg26-bar'; bar.style.cssText = 'width:100%;flex-basis:100%;align-self:stretch;box-sizing:border-box';
-    bar.innerHTML = '<div class="bg26-chips"><a href="/' + c.root + '"' + (ci.on ? '' : ' class="on"') + '>Tümü <small>' + n('') + '</small></a>' + c.subs.map(function(s){ return '<a href="/' + s[1] + '"' + (ci.on === s[1] ? ' class="on"' : '') + '>' + esc(s[0]) + ' <small>' + n(s[1]) + '</small></a>'; }).join('') + '</div>' +
+    bar.innerHTML = '<div class="bg26-chips"><a href="/' + c.root + '"' + (ci.on && ci.k !== 'D' ? '' : ' class="on"') + '>Tümü <small>' + n('') + '</small></a>' + (ci.k === 'D' ? Object.keys(KINDS).map(function(x){ return '<a href="/drone#' + x + '" data-kind="' + x + '">' + KINDS[x][0] + ' <small>' + kn(x) + '</small></a>'; }) : c.subs.map(function(s){ return '<a href="/' + s[1] + '"' + (ci.on === s[1] ? ' class="on"' : '') + '>' + esc(s[0]) + ' <small>' + n(s[1]) + '</small></a>'; })).join('') + '</div>' +
       '<div class="bg26-hint"><span><b>39 desen</b> her cihazın kendi görselinde</span><span>Desenini ürün sayfasında seç</span><span>Modelin yok mu? <a href="#" data-bg26-open="' + ci.k + '">Cihazını ara</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a></span></div>';
     grid.parentElement.insertBefore(bar, grid);
     bar.querySelector('[data-bg26-open]').addEventListener('click', function(e){ e.preventDefault(); openPicker(null, ci.k); });
@@ -3451,7 +3466,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     if (!base.filter(function(d){ return inBrand(d, bn); }).length) return;
     document.documentElement.classList.add('bg27-on'); grid.classList.add('bg27-ikas');
     var sq = ''; try { sq = new URLSearchParams(location.search).get('s') || ''; } catch (x) {}   /* v50: ikas arama sayfasi (?s=) da ayni alaka sirasini kullanir */
-    var st = { q: sq, sort: 'pop', n: LIMIT, brand: sq ? '' : bn };
+    var st = { q: sq, sort: 'pop', n: LIMIT, brand: sq ? '' : bn, kind: '' };
     var TOPS = {};
     function topset(b){ if (!TOPS[b]) { var l = base.filter(function(d){ return inBrand(d, b); }), t = {}; l.slice().sort(popCmp).slice(0, Math.min(12, Math.ceil(l.length / 6))).forEach(function(d){ t[d.s] = 1; }); TOPS[b] = t; } return TOPS[b]; }
     host = document.createElement('section'); host.className = 'bg27'; host.setAttribute('aria-label', TYPE[ci.k] + ' kaplama modelleri');
@@ -3475,12 +3490,13 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     var g = host.querySelector('.bg27-g'), more = host.querySelector('.bg27-more'), sub = host.querySelector('.bg27-sub'), inp = host.querySelector('.bg27-in'), sel = host.querySelector('.bg27-sort');
     if (sq && inp) inp.value = sq;
     function list(){
-      var l = base.filter(function(d){ return inBrand(d, st.brand); });
+      var l = base.filter(function(d){ return inBrand(d, st.brand) && (!st.kind || kindOf(d) === st.kind); });
       st.pats = null;
       if (st.q.trim()) {   /* aramada alaka sirasi; bu turde yoksa tum cihazlar; desen adi yazildiysa o desenle */
         var sr = search(st.q, ci.k); st.pats = sr.pats;
         if (sr.blank || (sr.pats && !sr.rest)) return l.slice().sort(SORTS[st.sort][1]);
-        var fr = sr.list.filter(function(d){ return inBrand(d, st.brand); });
+        var fr = sr.list.filter(function(d){ return inBrand(d, st.brand) && (!st.kind || kindOf(d) === st.kind); });
+        if (!fr.length && st.kind) fr = sr.list;
         if (fr.length) return fr;
         var al = search(st.q); st.pats = al.pats; return al.list;
       }
@@ -3490,7 +3506,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     function card(d, i){
       var cv = st.pats ? st.pats[i % st.pats.length] : COVERS[(i + ALL.indexOf(d)) % COVERS.length], nt = d.t === 'D' || d.t === 'A', top = !nt && !!topset(st.brand)[d.s], nw = nt ? yr(d) >= 2025 : (!top && NEW.test(d.m) && rank(d) > 0);
       return '<a class="bg27-c" href="/' + d.s + '" data-bg-v="' + cv + '"><span class="im">' + (top ? '<span class="tag">POPÜLER</span>' : nw ? '<span class="tag nw">YENİ MODEL</span>' : '') + '<img loading="lazy" decoding="async" ' + tattr(d, cv) + ' alt="' + esc(d.b + ' ' + d.m) + ' ' + esc(DSLUG[cv] || '') + ' kaplama"></span>' +
-        '<span class="tx"><span class="ty">' + TYPE[d.t] + ' · ' + esc(d.b) + '</span><span class="nm">' + esc(d.m) + '</span><span class="pr">' + fmt(d.p) + '<small>39 desen · önizlemeli</small></span><span class="go">Desen seç →</span></span></a>';
+        '<span class="tx"><span class="ty">' + tyOf(d) + ' · ' + esc(d.b) + '</span><span class="nm">' + esc(d.m) + '</span><span class="pr">' + fmt(d.p) + '<small>39 desen · önizlemeli</small></span><span class="go">Desen seç →</span></span></a>';
     }
     function draw(){
       var l = list(), show = l.slice(0, st.n);
@@ -3506,9 +3522,26 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     });
     inp.addEventListener('input', function(){ st.q = inp.value; st.n = LIMIT; draw(); });
     sel.addEventListener('change', function(){ st.sort = sel.value; st.n = LIMIT; draw(); });
+    /* drone alt turleri: /drone#gozluk, /drone#kumanda */
+    function setKind(k, go){
+      st.kind = KINDS[k] ? k : ''; st.n = LIMIT; draw();
+      [].forEach.call(bar.querySelectorAll('.bg26-chips a'), function(x){ x.classList.toggle('on', (x.getAttribute('data-kind') || '') === st.kind); });
+      host.querySelector('h1').firstChild.textContent = (st.kind ? KINDS[st.kind][1] : TYPE.D) + ' Kaplama';
+      inp.placeholder = 'Model ara: ' + (st.kind === 'gozluk' ? 'Goggles 3, N3…' : st.kind === 'kumanda' ? 'RC 2, RC-N3…' : 'Mini 4 Pro, Air 3S…');
+      var cd = document.querySelector('.bg26-catdesc'); if (cd) cd.style.display = st.kind === 'gozluk' || st.kind === 'kumanda' ? 'none' : '';
+      if (go) window.scrollTo({ top: Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset - 110), behavior: 'smooth' });
+    }
+    function hashKind(){ return (location.hash || '').toLowerCase().replace(/^#/, ''); }
+    if (ci.k === 'D') window.addEventListener('hashchange', function(){ if (host.isConnected && /^\/(drone|dji-drone)\/?$/.test(location.pathname) && (KINDS[hashKind()] ? hashKind() : '') !== st.kind) { st.q = inp.value = ''; setKind(hashKind(), true); } });
     /* marka cipleri: sayfa yenilemeden filtrele */
     bar.addEventListener('click', function(e){
       var a = e.target.closest('.bg26-chips a'); if (!a) return;
+      if (ci.k === 'D') {
+        e.preventDefault(); e.stopPropagation(); var kd = a.getAttribute('data-kind') || '';
+        st.q = inp.value = ''; setKind(kd, true);
+        try { history.replaceState(history.state, '', '/drone' + (kd ? '#' + kd : '')); } catch (x) {}
+        return;
+      }
       var sl = (a.getAttribute('href') || '').replace(/^\//, ''), nb = sl === c.root ? '' : brandOf(sl, c);
       if (sl !== c.root && !nb) return;
       e.preventDefault(); e.stopPropagation();
@@ -3519,7 +3552,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
       try { history.replaceState(null, '', '/' + sl); } catch (x) {}
       window.scrollTo({ top: host.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
     }, true);
-    draw();
+    if (ci.k === 'D' && KINDS[hashKind()]) setKind(hashKind()); else draw();
   }
   /* ---------- v51: arama sayfasi (/search?s=...) ----------
      ikas'in kendi listesi alakasiz siraliydi ("canon r" -> adaptor ve EF lensler), desen adi yazilinca 740 urunu rastgele
@@ -3569,7 +3602,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
         function one(d, i){
           var cv = pats ? pats[i % pats.length] : cov[i % cov.length];
           return '<a class="bg27-c" href="/' + d.s + '" data-bg-v="' + cv + '"><span class="im"><img loading="lazy" decoding="async" ' + tattr(d, cv) + ' alt="' + esc(d.b + ' ' + d.m) + ' ' + esc(DSLUG[cv] || '') + ' kaplama"></span>' +
-            '<span class="tx"><span class="ty">' + TYPE[d.t] + ' · ' + esc(d.b) + '</span><span class="nm">' + esc(d.m) + '</span><span class="pr">' + fmt(d.p) + '<small>' + esc(DSLUG[cv] || '39 desen') + ' · 39 desen</small></span><span class="go">Desen seç →</span></span></a>';
+            '<span class="tx"><span class="ty">' + tyOf(d) + ' · ' + esc(d.b) + '</span><span class="nm">' + esc(d.m) + '</span><span class="pr">' + fmt(d.p) + '<small>' + esc(DSLUG[cv] || '39 desen') + ' · 39 desen</small></span><span class="go">Desen seç →</span></span></a>';
         }
         host.querySelector('h1').textContent = qq ? '“' + qq + '”' : 'Tüm modeller';
         host.querySelector('.bg27-sub').textContent = none ? 'Bu aramayla eşleşen model bulamadık.'
@@ -7489,4 +7522,34 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   var q = 0; function sch() { if (q) return; q = 1; setTimeout(function () { q = 0; try { run(); } catch (e) {} }, 120); }
   function go() { sch(); new MutationObserver(sch).observe(D.body, { childList: true, subtree: true }); }
   if (D.body) go(); else D.addEventListener('DOMContentLoaded', go);
+})();
+
+/* ===== 48_drone_alt.js ===== */
+/* v48: menude Drone altina "Gözlük" ve "Kumanda" satirlari. Tema menusunde yalniz DJI vardi, gozlukler bulunamiyordu.
+   Mobil cekmece ve masaustu acilir liste ayni yapida: liste > a. DJI satiri kopyalanir, React dugumlerine dokunulmaz.
+   Listenin basina "Tüm dronelar" satirini 27_marka ekler (ayni kokten 2+ baglanti olunca). */
+(function () {
+  if (window.__bgDroneAlt) return; window.__bgDroneAlt = 1;
+  var ROWS = [['gozluk', 'Gözlük'], ['kumanda', 'Kumanda']];
+  function fix() {
+    [].forEach.call(document.querySelectorAll('a[href="/dji-drone"]:not([data-bg-alt]):not([data-bg-all])'), function (a) {
+      if (a.closest('.bg26-chips,.bg26-mm,.bg26-bar,.bg27,footer,.ikas-editor-v1,.bg26-catdesc,.bg36-dz,.bg36-pr,.bg36-home,.bg-mk')) return;
+      var list = a.parentElement; if (!list || list.querySelector('[data-bg-alt]')) return;
+      if (!/^DJI$/i.test(a.textContent.trim())) return;
+      var after = a;
+      ROWS.forEach(function (r) {
+        var c = a.cloneNode(true); c.setAttribute('href', '/drone#' + r[0]); c.setAttribute('data-bg-alt', r[0]);
+        var tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), t, ok = 0;
+        while ((t = tw.nextNode())) if (t.data.trim()) { t.data = ok ? '' : r[1]; ok = 1; }
+        c.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var same = /^\/drone\/?$/.test(location.pathname); location.href = '/drone#' + r[0]; if (same) location.reload();
+        });
+        list.insertBefore(c, after.nextSibling); after = c;
+      });
+    });
+  }
+  var q = 0; function sch() { if (q) return; q = 1; setTimeout(function () { q = 0; try { fix(); } catch (e) {} }, 150); }
+  function go() { fix(); new MutationObserver(sch).observe(document.documentElement, { childList: true, subtree: true }); }
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 })();
