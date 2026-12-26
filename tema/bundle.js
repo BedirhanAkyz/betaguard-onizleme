@@ -7566,7 +7566,9 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   function left() { return END - Date.now(); }
   function on() { var r = left(); return r > 0 && (force || r <= 864e5); }
   if (left() <= 0) return;
+  /* rakam ve fiyatlar metin degil data-v + ::before: 41 (fiyat) ve diger tarayicilar dokunmaz, her saniye DOM taramasi tetiklenmez */
   var css =
+    '[data-v49]::before{content:attr(data-v49)}' +
     '.bg49-bar{position:absolute;inset:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:4px 14px;padding:4px 12px;box-sizing:border-box;background:#E2C285;color:#141210;font:700 14px/1.2 Manrope,sans-serif;text-align:center;overflow:hidden}' +
     '.bg49-bar strong{font:italic 900 16px/1 Archivo,Manrope,sans-serif;white-space:nowrap}' +
     '.bg49-bar::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));transform:skewX(-18deg);animation:bg49s 5s ease-in-out infinite;pointer-events:none}' +
@@ -7594,7 +7596,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
   function p2(x) { return (x < 10 ? '0' : '') + x; }
   function hms() { var r = Math.max(0, left()); return [p2(Math.floor(r / 36e5)), p2(Math.floor(r % 36e5 / 6e4)), p2(Math.floor(r % 6e4 / 1e3))]; }
   function lab() { return left() <= 108e5 ? 'Son saatler' : 'Son 24 saat'; }
-  var T = '<span class="bg49-t" role="timer" aria-live="off"><b></b><i>:</i><b></b><i>:</i><b></b></span>';
+  var T = '<span class="bg49-t" role="timer" aria-live="off"><b data-v49=""></b><i>:</i><b data-v49=""></b><i>:</i><b data-v49=""></b></span>';
   function tl(n) { return Math.round(n).toLocaleString('tr-TR') + ' ₺'; }
   function bar() {
     var L = document.querySelectorAll('.bg-kis-ann');
@@ -7616,18 +7618,18 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
       if (has && has.getAttribute('data-n') === String(n)) continue;
       if (has) has.remove();
       var d = document.createElement('div'); d.className = 'bg49-box'; d.setAttribute('data-n', n);
-      d.innerHTML = '<div class="bg49-h"><strong data-l49></strong>' + T + '</div>Pazar gecesi 23:59\'dan sonra fiyat <em>' + tl(n) + '</em>. Şimdi alırsan <em>' + tl(n * .2) + '</em> kazancın var.';
+      d.innerHTML = '<div class="bg49-h"><strong data-l49></strong>' + T + '</div>Pazar gecesi 23:59\'dan sonra fiyat <em data-v49="' + tl(n) + '"></em>. Şimdi alırsan <em data-v49="' + tl(n * .2) + '"></em> kazancın var.';
       p.parentNode.insertBefore(d, p.nextSibling);
     }
   }
   function rest() {
     var m = document.querySelector('.bg-mbar');
-    if (m && !m.querySelector('.bg49-mb')) { var a = document.createElement('div'); a.className = 'bg49-mb'; a.innerHTML = '%20 indirimin bitmesine <b data-c49></b>'; m.appendChild(a); }
+    if (m && !m.querySelector('.bg49-mb')) { var a = document.createElement('div'); a.className = 'bg49-mb'; a.innerHTML = '%20 indirimin bitmesine <b data-c49 data-v49=""></b>'; m.appendChild(a); }
     var c = document.querySelector('.bg26-cart');
-    if (c && !c.querySelector('.bg49-ct')) { var e = document.createElement('div'); e.className = 'bg49-ct'; e.innerHTML = '<span>Sepetindeki %20 indirimin bitmesine</span><b data-c49></b>'; c.insertBefore(e, c.firstChild); }
+    if (c && !c.querySelector('.bg49-ct')) { var e = document.createElement('div'); e.className = 'bg49-ct'; e.innerHTML = '<span>Sepetindeki %20 indirimin bitmesine</span><b data-c49 data-v49=""></b>'; c.insertBefore(e, c.firstChild); }
   }
   function off() { [].forEach.call(document.querySelectorAll('.bg49-bar,.bg49-box,.bg49-mb,.bg49-ct'), function (x) { x.remove(); }); document.documentElement.classList.remove('bg49'); }
-  function set(e, v) { if (e && e.textContent !== v) e.textContent = v; }
+  function set(e, v) { if (e && e.getAttribute('data-v49') !== v) e.setAttribute('data-v49', v); }
   function tick() {
     var t = hms(), s = t.join(':'), l = lab();
     [].forEach.call(document.querySelectorAll('.bg49-t'), function (x) { var b = x.querySelectorAll('b'); set(b[0], t[0]); set(b[1], t[1]); set(b[2], t[2]); });
