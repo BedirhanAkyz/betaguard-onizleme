@@ -77,7 +77,7 @@
     var t = hms(), s = t.join(':'), l = lab();
     [].forEach.call(document.querySelectorAll('.bg49-t'), function (x) { var b = x.querySelectorAll('b'); set(b[0], t[0]); set(b[1], t[1]); set(b[2], t[2]); });
     [].forEach.call(document.querySelectorAll('[data-c49]'), function (x) { set(x, s); });
-    [].forEach.call(document.querySelectorAll('[data-l49]'), function (x) { set(x, l); });
+    [].forEach.call(document.querySelectorAll('[data-l49]'), function (x) { if (x.textContent !== l) x.textContent = l; });
   }
   var was = false;
   function run() {
