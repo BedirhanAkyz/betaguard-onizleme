@@ -7584,6 +7584,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '.bg49-box em{font-style:normal;font-weight:800;color:#E2C285;white-space:nowrap}' +
     '.bg49-mb{position:absolute;left:0;right:0;bottom:100%;padding:6px 12px;background:#E2C285;color:#141210;font:700 12.5px/1.2 Manrope,sans-serif;text-align:center;font-variant-numeric:tabular-nums}' +
     '.bg49-mb b{font-weight:800}' +
+    '.bg-mbar:not(.on) .bg49-mb{visibility:hidden}' +
     '@media (max-width:767px){html.bg49.bg-mbar-on .bg-wa{bottom:calc(114px + env(safe-area-inset-bottom,0px))!important}}' +
     '.bg49-ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#E2C285;color:#141210;font:700 12.5px/1.3 Manrope,sans-serif}' +
     '.bg49-ct b{font:800 15px/1 Archivo,Manrope,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}' +
