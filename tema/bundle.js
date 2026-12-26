@@ -7590,6 +7590,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
     '@media (max-width:767px){html.bg49.bg-mbar-on .bg-wa{bottom:calc(114px + env(safe-area-inset-bottom,0px))!important}}' +
     '.bg49-ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#E2C285;color:#141210;font:700 12.5px/1.3 Manrope,sans-serif}' +
     '.bg49-ct b{font:800 15px/1 Archivo,Manrope,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}' +
+    '.bg49-bar>span:last-child,.bg49-ct>span{font:inherit!important;color:inherit!important}html.bg49 .bg26-cart-n{display:none!important}' +
     '@media (max-width:640px){.bg49-bar{font-size:12.5px}.bg49-bar strong{font-size:14.5px}.bg49-bar .bg49-t{font-size:13.5px}.bg49-bar .bg49-t b{padding:4px 3px}}' +
     '@media (prefers-reduced-motion:reduce){.bg49-bar::after{display:none}.bg49-h strong::before{animation:none}}';
   var st = document.createElement('style'); st.id = 'bg49-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
