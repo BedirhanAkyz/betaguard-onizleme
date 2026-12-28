@@ -931,7 +931,7 @@
       st.kind = kindOk(ci.k, k) ? k : ''; st.brand = ''; st.n = LIMIT; draw();
       var g = grpOf(ci.k, st.kind), on = null;
       [].forEach.call(bar.querySelectorAll('.bg26-chips a'), function(x){ var y = (x.getAttribute('data-kind') || '') === st.kind; x.classList.toggle('on', y); x.setAttribute('aria-pressed', y ? 'true' : 'false'); if (y) on = x; });
-      if (on && go) { var w = on.parentElement; w.scrollTo({ left: Math.max(0, on.offsetLeft - (w.clientWidth - on.offsetWidth) / 2), behavior: 'smooth' }); }
+      if (on) { var w = on.parentElement; w.scrollTo({ left: Math.max(0, on.offsetLeft - w.offsetLeft - (w.clientWidth - on.offsetWidth) / 2), behavior: go ? 'smooth' : 'auto' }); }
       host.querySelector('h1').firstChild.textContent = (g ? g[2] : st.kind ? KINDS[st.kind][1] : TYPE[ci.k]) + ' Kaplama';
       if (ci.k === 'D') inp.placeholder = 'Model ara: ' + (st.kind === 'gozluk' ? 'Goggles 3, N3…' : st.kind === 'kumanda' ? 'RC 2, RC-N3…' : 'Mini 4 Pro, Air 3S…');
       var cd = document.querySelector('.bg26-catdesc'); if (cd) cd.style.display = st.kind === 'gozluk' || st.kind === 'kumanda' ? 'none' : '';
