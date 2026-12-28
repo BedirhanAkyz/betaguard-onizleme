@@ -2901,8 +2901,7 @@ var LOGOS = [["sony", "LOGO:sony.png", 0], ["canon", "LOGO:canon.png", 0], ["nik
         ['pocket', 'Osmo Pocket', 'DJI Osmo Pocket', function(d){ return d.b === 'DJI' && /^Osmo Pocket/.test(d.m); }, 'Osmo Pocket 3', 'royal-gold'],
         ['osmo-360', 'Osmo 360 ve Nano', 'DJI Osmo 360 ve Nano', function(d){ return d.b === 'DJI' && /^Osmo (360|Nano)/.test(d.m); }, 'Osmo 360', 'nexus-red'],
         ['gopro', 'GoPro', 'GoPro', function(d){ return d.b === 'GoPro'; }, 'Hero 9 / 10 / 11 / 12 Black', 'tactical-blue'],
-        ['insta360', 'Insta360 X', 'Insta360 X', function(d){ return d.b === 'Insta360' && /X\d/.test(d.m); }, 'X5', 'line-cyan'],
-        ['insta360-diger', 'Insta360 Ace, GO, Luna', 'Insta360 Ace, GO ve Luna', function(d){ return d.b === 'Insta360' && !/X\d/.test(d.m); }, 'Ace Pro', 'carbon']]
+        ['insta360', 'Insta360', 'Insta360', function(d){ return d.b === 'Insta360'; }, 'X5', 'line-cyan']]
   };
   function grpOf(t, id){ return (GRP[t] || []).filter(function(x){ return x[0] === id; })[0] || null; }
   function inKind(d, t, id){ if (!id) return true; var g = grpOf(t, id); return g ? g[3](d) : kindOf(d) === id; }
