@@ -24,6 +24,7 @@
     [].forEach.call(document.querySelectorAll('select'), function (s) {
       var o = s.options[s.selectedIndex]; if (!s.value || !o) return;
       var t = o.text.trim(); if (!t || t.indexOf(NONE) === 0 || /^Seçiniz/.test(t)) return;
+      var bm = /^\s*([1-9])\s*(adet\s*)?batarya/i.exec(t); if (bm) { ex.push({ k: 'Batarya kaplaması', t: bm[1] + ' adet', f: 1 }); return; }
       if (!/DJI|RC|Goggles/.test(t)) return;
       ex.push({ k: kind(s), t: clean(t) });
     });
@@ -56,7 +57,7 @@
       var r = null; for (var j = recs.length - 1; j >= 0; j--) if (recs[j].n === nm && recs[j].d === ds) { r = recs[j]; break; }
       var old = row.nextElementSibling && row.nextElementSibling.classList.contains('bg-cx') ? row.nextElementSibling : null;
       if (!r || !r.x.length) { if (old) old.remove(); return; }
-      var html = r.x.map(function (x) { return '<span>+ ' + x.k + ': ' + x.t.replace(/[<>&]/g, '') + ' · ' + EK.toLocaleString('tr-TR') + ' ₺</span>'; }).join('') + '<small>Drone ile birlikte indirimli fiyat, aynı desende üretilir</small>';
+      var html = r.x.map(function (x) { return '<span>+ ' + x.k + ': ' + x.t.replace(/[<>&]/g, '') + (x.f ? '' : ' · ' + (/RC Motion/i.test(x.t) ? 750 : EK).toLocaleString('tr-TR') + ' ₺') + '</span>'; }).join('') + (r.x.some(function (x) { return !x.f; }) ? '<small>Drone ile birlikte indirimli fiyat, aynı desende üretilir</small>' : '');
       if (old) { if (old.innerHTML !== html) old.innerHTML = html; return; }
       var d = document.createElement('div'); d.className = 'bg-cx'; d.innerHTML = html; row.parentNode.insertBefore(d, row.nextSibling);
     });

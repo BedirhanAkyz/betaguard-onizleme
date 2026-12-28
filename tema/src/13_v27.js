@@ -19,8 +19,10 @@
   ];
   var KIND = {
     kum: { h: 'Kumanda', none: 'Sadece drone', noneS: 'Kumanda kaplaması yok', yes: 'Drone + kumanda', what: 'kumanda', note: 'Kumanda, drone ile <b>aynı desende</b> üretilir. Kumandanı seç, kutudan takım çıksın.' },
-    goz: { h: 'Gözlük', none: 'Gözlük yok', noneS: 'Gözlük kaplaması yok', yes: 'Gözlük de olsun', what: 'gözlük', note: 'Gözlük, drone ile <b>aynı desende</b> üretilir. Gözlüğünün modelini seç.' }
+    goz: { h: 'Gözlük', none: 'Gözlük yok', noneS: 'Gözlük kaplaması yok', yes: 'Gözlük de olsun', what: 'gözlük', note: 'Gözlük, drone ile <b>aynı desende</b> üretilir. Gözlüğünün modelini seç.' },
+    bat: { h: 'Batarya adedi', what: 'batarya adedi' }
   };
+  var BAT = /^\s*([1-9])\s*(adet\s*)?batarya/i;   /* v84: "1 batarya" / "2 batarya" / "3 batarya"; fiyat degismez */
   var NONE = 'İstemiyorum';   /* "Istemiyorum · ..." degerlerinin basi */
   var EK = 1000;
   function ekOf(name){ return /RC Motion/i.test(name || '') ? 750 : EK; }   /* RC Motion setle 750 TL */
@@ -48,6 +50,12 @@
     '.bg27k-c small{font:600 10px/1.2 Manrope,sans-serif;color:#8E8A84;text-align:center}',
     '.bg27k-n{margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#1B1912;border:1px solid #3A3426;color:#E2C285;font:600 11.5px/1.4 Manrope,sans-serif}',
     '.bg27k-w{margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#1A1618;border:1px solid #42302F;color:#E4A9A2;font:600 11.5px/1.4 Manrope,sans-serif}',
+    '.bg50-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}',
+    '.bg50-b button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;min-height:76px;padding:12px 6px 11px;border:1px solid #2A292E;border-radius:12px;background:#141416;color:#F2F0EB;cursor:pointer;transition:border-color .15s,background .15s}',
+    '.bg50-b button:hover{border-color:#5A5560}.bg50-b button.on{border-color:#C9A45C;background:#1B1912;color:#E2C285}.bg50-b button:focus-visible{outline:2px solid #E2C285;outline-offset:2px}',
+    '.bg50-b b{font:700 13px/1.2 Manrope,sans-serif}.bg50-b span{display:flex;gap:5px}',
+    '.bg50-b i{position:relative;width:13px;height:24px;border:2px solid #8E8A84;border-radius:4px;box-sizing:border-box}.bg50-b i::before{content:"";position:absolute;left:50%;top:-5px;width:5px;height:3px;margin-left:-2.5px;border-radius:1px 1px 0 0;background:#8E8A84}',
+    '.bg50-b .on i{border-color:#E2C285;background:linear-gradient(0deg,#C9A45C 70%,transparent 70%)}.bg50-b .on i::before{background:#E2C285}',
     '.bg27k-hide{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     '@media(max-width:560px){.bg27k-m{grid-template-columns:repeat(3,minmax(0,1fr))}.bg27k-c b{font-size:10px}.bg27k-c small{display:none}}'
   ].join('');
@@ -70,9 +78,9 @@
   function nativeSels(){
     var out = [], ss = document.querySelectorAll('select');
     for (var i = 0; i < ss.length; i++) {
-      var s = ss[i], hit = 0, goz = 0;
-      for (var k = 0; k < s.options.length; k++) { var tx = s.options[k].text; if (tx.indexOf(NONE) === 0) hit = 1; if (/Goggles/.test(tx)) goz = 1; }
-      if (hit) out.push({ sel: s, kind: goz ? 'goz' : 'kum' });
+      var s = ss[i], hit = 0, goz = 0, bat = 0;
+      for (var k = 0; k < s.options.length; k++) { var tx = s.options[k].text; if (tx.indexOf(NONE) === 0) hit = 1; if (BAT.test(tx)) bat = 1; if (/Goggles/.test(tx)) goz = 1; }
+      if (bat) out.push({ sel: s, kind: 'bat' }); else if (hit) out.push({ sel: s, kind: goz ? 'goz' : 'kum' });
     }
     return out;
   }
@@ -118,10 +126,27 @@
     uyar(miss.kind);
   }, true);
 
-  function extras(){ var t = 0; nativeSels().forEach(function(x){ var c = curText(x.sel); if (c && c.indexOf(NONE) !== 0) t += ekOf(c); }); return t; }
+  function extras(){ var t = 0; nativeSels().forEach(function(x){ var c = curText(x.sel); if (x.kind !== 'bat' && c && c.indexOf(NONE) !== 0) t += ekOf(c); }); return t; }
   function ekLabel(list, model){ if (model) return '+' + fmt(ekOf(model.n)); var v = list.map(function(r){ return ekOf(r.n); }); var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v); return lo === hi ? '+' + fmt(lo) : '+' + fmt(lo) + '\'den'; }
 
+  function renderBat(box, sel, no){
+    var cur = curText(sel), cm = BAT.exec(cur), n = cm ? +cm[1] : 0, ops = [];
+    for (var i = 0; i < sel.options.length; i++) { var m = BAT.exec(sel.options[i].text); if (m) ops.push([+m[1], sel.options[i]]); }
+    ops.sort(function(a, b){ return a[0] - b[0]; });
+    box.innerHTML = '<div class="bg27k-h"><span>' + no + '. Batarya adedi</span><em class="' + (n ? 'on' : '') + '">' + (n ? n + ' batarya' : 'Seçim zorunlu') + '</em></div>' +
+      '<div class="bg50-b" role="group" aria-label="Kaç bataryan var?">' + ops.map(function(o){
+        var ic = ''; for (var j = 0; j < o[0]; j++) ic += '<i></i>';
+        return '<button type="button" data-n="' + o[0] + '" aria-pressed="' + (o[0] === n) + '" class="' + (o[0] === n ? 'on' : '') + '"><span aria-hidden="true">' + ic + '</span><b>' + o[0] + ' batarya</b></button>';
+      }).join('') + '</div>' +
+      (n ? '<p class="bg27k-n">Kutudan <b>' + n + ' batarya</b> için kaplama çıkar. Adet fiyatı değiştirmez.</p>' : '<p class="bg27k-w">Kaç bataryan var? Seçtiğin kadar batarya kaplaması gönderiyoruz, fiyat aynı kalır.</p>');
+    box.onclick = function(e){
+      var b = e.target.closest('button[data-n]'); if (!b) return; e.preventDefault();
+      var o = ops.filter(function(x){ return x[0] === +b.getAttribute('data-n'); })[0]; if (o) setSel(sel, o[1]);
+      setTimeout(function(){ box.removeAttribute('data-sig'); run(); }, 60);
+    };
+  }
   function render(box, sel, kind, no){
+    if (kind === 'bat') return renderBat(box, sel, no);
     var K = KIND[kind], LIST = itemsFor(sel);
     var cur = curText(sel);
     var isNone = cur.indexOf(NONE) === 0;

@@ -240,6 +240,39 @@
   /* drone altinda uc alt tur: drone / gozluk / kumanda (sayfa cipleri, menu satirlari ve arama ayni ayrimi kullanir) */
   var KINDS = { drone: ['Drone', 'Drone'], gozluk: ['Gözlük', 'Drone Gözlüğü'], kumanda: ['Kumanda', 'Drone Kumandası'] };
   function kindOf(d){ return d.t !== 'D' ? '' : /Goggles/.test(d.m) ? 'gozluk' : /^RC|Remote Controller/.test(d.m) ? 'kumanda' : 'drone'; }
+  /* v84: drone / gimbal / aksiyon kamerada gorselli seri kartlari. [id, ad, baslik, test, kart cihazi] */
+  var GRP = {
+    D: [['mini', 'Mini ve Flip', 'DJI Mini ve Flip', function(d){ return kindOf(d) === 'drone' && /^(Mini|Mavic Mini|Flip|Lito)/.test(d.m); }, 'Mini 5 Pro', 'royal-gold'],
+        ['air', 'Air', 'DJI Air', function(d){ return kindOf(d) === 'drone' && /^(Air|Mavic Air)/.test(d.m); }, 'Air 3S', 'tactical-green'],
+        ['mavic', 'Mavic', 'DJI Mavic', function(d){ return kindOf(d) === 'drone' && /^Mavic (Pro|\d)/.test(d.m); }, 'Mavic 4 Pro', 'line-red'],
+        ['fpv', 'Avata ve Neo', 'DJI Avata ve Neo', function(d){ return kindOf(d) === 'drone' && /^(Avata|Neo)/.test(d.m); }, 'Avata 2', 'tactical-blue'],
+        ['diger', 'Phantom ve diğer', 'Phantom, Inspire, Spark ve Tello', function(d){ return kindOf(d) === 'drone' && /^(Phantom|Inspire|Spark|Tello)/.test(d.m); }, 'Phantom 4 / 4 Pro', 'royal-navy'],
+        ['gozluk', 'Gözlük', 'Drone Gözlüğü', function(d){ return kindOf(d) === 'gozluk'; }, 'Goggles 3', 'nexus-red'],
+        ['kumanda', 'Kumanda', 'Drone Kumandası', function(d){ return kindOf(d) === 'kumanda'; }, 'RC 2', 'topografik-white']],
+    G: [['rs', 'DJI RS', 'DJI RS', function(d){ return d.b === 'DJI' && /^RS/.test(d.m); }, 'RS 5', 'line-white'],
+        ['ronin', 'DJI Ronin', 'DJI Ronin', function(d){ return d.b === 'DJI' && /^Ronin/.test(d.m); }, 'Ronin-S', 'tactical-red'],
+        ['zhiyun', 'Zhiyun', 'Zhiyun', function(d){ return d.b === 'Zhiyun' && !/^Smooth/.test(d.m); }, 'Weebill S', 'nexus-cyan'],
+        ['moza-feiyu', 'Moza ve Feiyu', 'Moza ve Feiyu', function(d){ return d.b === 'Moza' || d.b === 'Feiyu'; }, 'AirCross 2', 'royal-gold'],
+        ['telefon', 'Telefon gimbalı', 'Telefon Gimbalı', function(d){ return /^(Osmo Mobile|OM |Smooth)/.test(d.m); }, 'Osmo Mobile 8', 'line-blue']],
+    A: [['action', 'Osmo Action', 'DJI Osmo Action', function(d){ return d.b === 'DJI' && /^Osmo Action/.test(d.m); }, 'Osmo Action 6', 'lego'],
+        ['pocket', 'Osmo Pocket', 'DJI Osmo Pocket', function(d){ return d.b === 'DJI' && /^Osmo Pocket/.test(d.m); }, 'Osmo Pocket 3', 'royal-gold'],
+        ['osmo-360', 'Osmo 360 ve Nano', 'DJI Osmo 360 ve Nano', function(d){ return d.b === 'DJI' && /^Osmo (360|Nano)/.test(d.m); }, 'Osmo 360', 'nexus-red'],
+        ['gopro', 'GoPro', 'GoPro', function(d){ return d.b === 'GoPro'; }, 'Hero 9 / 10 / 11 / 12 Black', 'tactical-blue'],
+        ['insta360', 'Insta360 X', 'Insta360 X', function(d){ return d.b === 'Insta360' && /X\d/.test(d.m); }, 'X5', 'line-cyan'],
+        ['insta360-diger', 'Insta360 Ace, GO, Luna', 'Insta360 Ace, GO ve Luna', function(d){ return d.b === 'Insta360' && !/X\d/.test(d.m); }, 'Ace Pro', 'carbon']]
+  };
+  function grpOf(t, id){ return (GRP[t] || []).filter(function(x){ return x[0] === id; })[0] || null; }
+  function inKind(d, t, id){ if (!id) return true; var g = grpOf(t, id); return g ? g[3](d) : kindOf(d) === id; }
+  function kindOk(t, id){ return !!(grpOf(t, id) || t === 'D' && KINDS[id]); }
+  function grpTiles(k, root, total){
+    var L = ALL.filter(function(d){ return d.t === k; });
+    return '<a href="/' + root + '" class="bg50-all on" data-kind=""><span class="im"><b>' + total + '</b></span><span class="nm">Tümü</span><small>' + total + ' model</small></a>' +
+      GRP[k].map(function(g){
+        var l = L.filter(g[3]); if (!l.length) return '';
+        var d = l.filter(function(x){ return x.m === g[4]; })[0] || l[0];
+        return '<a href="/' + root + '#' + g[0] + '" data-kind="' + g[0] + '"><span class="im"><img decoding="async" ' + tattr(d, g[5]) + ' alt="' + esc(g[2]) + ' kaplama"></span><span class="nm">' + esc(g[1]) + '</span><small>' + l.length + ' model</small></a>';
+      }).join('');
+  }
   function tyOf(d){ var k = kindOf(d); return k ? KINDS[k][0] : TYPE[d.t]; }
   /* "gozluk", "avata gozlugu", "dji kumanda royal gold": Turkce tur adi yazilinca o turun modelleri */
   function kindQ(q, type){
@@ -277,6 +310,20 @@
     '.bg26-chips a:hover{border-color:#C9A45C}',
     '.bg26-chips a.on{background:#C9A45C;border-color:#C9A45C;color:#141210}',
     '.bg26-chips a small{font-size:11.5px;opacity:.7}',
+    'html .bg26-bar.bg50-bar{display:block!important;height:auto!important;background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;margin:6px 0 14px!important;padding:0!important}',
+    '.bg50-h{margin:0 0 4px;font:500 13px/1.5 Manrope,sans-serif;color:#9C978E}.bg50-h a{color:#E2C285;font-weight:700;text-decoration:none}.bg50-h a:hover{text-decoration:underline}',
+    '.bg26-chips.bg50{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex-wrap:nowrap;gap:12px;margin:0 0 14px}',
+    'html .bg26-chips.bg50 a{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 11px;border:1px solid #2A292E;border-radius:16px;background:#141416;color:#F2F0EB;overflow:hidden;text-align:center;transition:border-color .18s,transform .18s}',
+    'html .bg26-chips.bg50 a:hover{border-color:#7A6740;transform:translateY(-2px)}',
+    'html .bg26-chips.bg50 a:focus-visible{outline:2px solid #E2C285;outline-offset:2px}',
+    'html .bg26-chips.bg50 a.on{border-color:#E2C285;background:#1B1912;box-shadow:0 0 0 1px #E2C285;color:#E2C285}',
+    '.bg50 .im{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;background:#fff;overflow:hidden}',
+    '.bg50 .im img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.06);transition:transform .3s}.bg50 a:hover .im img{transform:scale(1.13)}',
+    '.bg50 .bg50-all .im{background:linear-gradient(150deg,#2A2415,#141210)}.bg50 .bg50-all .im b{font:italic 900 40px/1 Archivo,Manrope,sans-serif;color:#E2C285}',
+    '.bg50 .nm{display:flex;align-items:center;justify-content:center;min-height:36px;margin-top:9px;padding:0 8px;font:700 14px/1.25 Manrope,sans-serif;text-wrap:balance}',
+    'html .bg26-chips.bg50 a small{font:500 12px/1.2 Manrope,sans-serif;color:#9C978E;opacity:1}',
+    '@media (max-width:767px){.bg26-chips.bg50{grid-auto-columns:112px;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -14px 12px;padding:2px 14px 4px;scroll-snap-type:x proximity}.bg26-chips.bg50::-webkit-scrollbar{display:none}html .bg26-chips.bg50 a{scroll-snap-align:center;border-radius:14px}.bg50 .nm{font-size:13px;min-height:33px;margin-top:7px;padding:0 6px}.bg50 .bg50-all .im b{font-size:34px}}',
+    '@media (prefers-reduced-motion:reduce){.bg26-chips.bg50 a,.bg50 .im img{transition:none}}',
     '.bg26-hint{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px 18px;margin:0 0 18px;font:500 13px/1.5 Manrope,sans-serif;color:#A9A59D}',
     '.bg26-hint b{color:#E2C285;font-weight:700}',
     '.bg26-hint a{color:#E2C285}',
@@ -645,10 +692,11 @@
     var ci = catInfo(); if (!ci || !grid || document.querySelector('.bg26-chips')) return;
     var c = CATS[ci.k];
     var n = function(sl){ var t = sl ? ALL.filter(function(d){ return d.t === ci.k && c.subs.some(function(s){ return s[1] === sl && (d.b === s[0] || s[0] === 'DJI Osmo' && d.b === 'DJI'); }); }).length : ALL.filter(function(d){ return d.t === ci.k; }).length; return t; };
-    var kn = function(x){ return ALL.filter(function(d){ return kindOf(d) === x; }).length; };
     var bar = document.createElement('div'); bar.className = 'bg26-bar'; bar.style.cssText = 'width:100%;flex-basis:100%;align-self:stretch;box-sizing:border-box';
-    bar.innerHTML = '<div class="bg26-chips"><a href="/' + c.root + '"' + (ci.on && ci.k !== 'D' ? '' : ' class="on"') + '>Tümü <small>' + n('') + '</small></a>' + (ci.k === 'D' ? Object.keys(KINDS).map(function(x){ return '<a href="/drone#' + x + '" data-kind="' + x + '">' + KINDS[x][0] + ' <small>' + kn(x) + '</small></a>'; }) : c.subs.map(function(s){ return '<a href="/' + s[1] + '"' + (ci.on === s[1] ? ' class="on"' : '') + '>' + esc(s[0]) + ' <small>' + n(s[1]) + '</small></a>'; })).join('') + '</div>' +
-      '<div class="bg26-hint"><span><b>39 desen</b> her cihazın kendi görselinde</span><span>Desenini ürün sayfasında seç</span><span>Modelin yok mu? <a href="#" data-bg26-open="' + ci.k + '">Cihazını ara</a> · <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a></span></div>';
+    bar.className = 'bg26-bar bg50-bar';
+    bar.innerHTML = (GRP[ci.k] ? '<div class="bg26-chips bg50" role="group" aria-label="' + TYPE[ci.k] + ' serileri">' + grpTiles(ci.k, c.root, n('')) + '</div>' :
+      '<div class="bg26-chips"><a href="/' + c.root + '"' + (ci.on ? '' : ' class="on"') + '>Tümü <small>' + n('') + '</small></a>' + c.subs.map(function(s){ return '<a href="/' + s[1] + '"' + (ci.on === s[1] ? ' class="on"' : '') + '>' + esc(s[0]) + ' <small>' + n(s[1]) + '</small></a>'; }).join('') + '</div>') +
+      '<p class="bg50-h">Modelin yok mu? <a href="#" data-bg26-open="' + ci.k + '">Cihazını ara</a> ya da <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp\'tan sor</a></p>';
     grid.parentElement.insertBefore(bar, grid);
     bar.querySelector('[data-bg26-open]').addEventListener('click', function(e){ e.preventDefault(); openPicker(null, ci.k); });
     catDesc(grid);
@@ -785,7 +833,7 @@
     'Osmo Pocket 4P': 2026.03, 'X6': 2026.04, 'Luna Ultra': 2026.01, 'Osmo Pocket 4': 2025.11, 'Osmo Action 6': 2025.11, 'Osmo Nano': 2025.09, 'Osmo 360': 2025.07,
     'X5': 2025.04, 'X4 Air': 2025.09, 'Osmo Action 5 Pro': 2024.09, 'X4': 2024.04, 'Osmo Pocket 3': 2023.10, 'GO 3': 2023.06, 'Ace Pro': 2023.11,
     'Hero 9 / 10 / 11 / 12 Black': 2023.09, 'X3': 2022.09, 'Osmo Action 2': 2021.10, 'One X2': 2020.10, 'Osmo Pocket 2': 2020.10, 'Hero 8 Black': 2019.10,
-    'Max': 2019.10, 'Hero 7 Black': 2018.09, 'Hero 7 Silver / White': 2018.09, 'Osmo Pocket': 2018.11, 'Hero 5': 2016.09, 'SJ4000 Wifi': 2014.01 };
+    'Max': 2019.10, 'Hero 7 Black': 2018.09, 'Hero 7 Silver / White': 2018.09, 'Osmo Pocket': 2018.11, 'Hero 5': 2016.09 };
   function yr(d){ var y = YEAR[d.m] || 2000; if (d.t === 'D' && /^(RC|Goggles|FPV Goggles)/.test(d.m)) y -= 100; return y; }
   /* gimbal: populerlik sirasi */
   var GPOP = ['RS 4 Mini', 'RS 4', 'Osmo Mobile 8', 'RS 4 Pro', 'RS 3 Mini', 'RS 5', 'RS 3', 'Osmo Mobile SE', 'Weebill S', 'RS 3 Pro', 'Smooth X', 'Weebill Lab', 'RSC 2',
@@ -847,12 +895,12 @@
     var g = host.querySelector('.bg27-g'), more = host.querySelector('.bg27-more'), sub = host.querySelector('.bg27-sub'), inp = host.querySelector('.bg27-in'), sel = host.querySelector('.bg27-sort');
     if (sq && inp) inp.value = sq;
     function list(){
-      var l = base.filter(function(d){ return inBrand(d, st.brand) && (!st.kind || kindOf(d) === st.kind); });
+      var l = base.filter(function(d){ return inBrand(d, st.brand) && inKind(d, ci.k, st.kind); });
       st.pats = null;
       if (st.q.trim()) {   /* aramada alaka sirasi; bu turde yoksa tum cihazlar; desen adi yazildiysa o desenle */
         var sr = search(st.q, ci.k); st.pats = sr.pats;
         if (sr.blank || (sr.pats && !sr.rest)) return l.slice().sort(SORTS[st.sort][1]);
-        var fr = sr.list.filter(function(d){ return inBrand(d, st.brand) && (!st.kind || kindOf(d) === st.kind); });
+        var fr = sr.list.filter(function(d){ return inBrand(d, st.brand) && inKind(d, ci.k, st.kind); });
         if (!fr.length && st.kind) fr = sr.list;
         if (fr.length) return fr;
         var al = search(st.q); st.pats = al.pats; return al.list;
@@ -881,22 +929,24 @@
     sel.addEventListener('change', function(){ st.sort = sel.value; st.n = LIMIT; draw(); });
     /* drone alt turleri: /drone#gozluk, /drone#kumanda */
     function setKind(k, go){
-      st.kind = KINDS[k] ? k : ''; st.n = LIMIT; draw();
-      [].forEach.call(bar.querySelectorAll('.bg26-chips a'), function(x){ x.classList.toggle('on', (x.getAttribute('data-kind') || '') === st.kind); });
-      host.querySelector('h1').firstChild.textContent = (st.kind ? KINDS[st.kind][1] : TYPE.D) + ' Kaplama';
-      inp.placeholder = 'Model ara: ' + (st.kind === 'gozluk' ? 'Goggles 3, N3…' : st.kind === 'kumanda' ? 'RC 2, RC-N3…' : 'Mini 4 Pro, Air 3S…');
+      st.kind = kindOk(ci.k, k) ? k : ''; st.brand = ''; st.n = LIMIT; draw();
+      var g = grpOf(ci.k, st.kind), on = null;
+      [].forEach.call(bar.querySelectorAll('.bg26-chips a'), function(x){ var y = (x.getAttribute('data-kind') || '') === st.kind; x.classList.toggle('on', y); x.setAttribute('aria-pressed', y ? 'true' : 'false'); if (y) on = x; });
+      if (on && go) { var w = on.parentElement; w.scrollTo({ left: Math.max(0, on.offsetLeft - (w.clientWidth - on.offsetWidth) / 2), behavior: 'smooth' }); }
+      host.querySelector('h1').firstChild.textContent = (g ? g[2] : st.kind ? KINDS[st.kind][1] : TYPE[ci.k]) + ' Kaplama';
+      if (ci.k === 'D') inp.placeholder = 'Model ara: ' + (st.kind === 'gozluk' ? 'Goggles 3, N3…' : st.kind === 'kumanda' ? 'RC 2, RC-N3…' : 'Mini 4 Pro, Air 3S…');
       var cd = document.querySelector('.bg26-catdesc'); if (cd) cd.style.display = st.kind === 'gozluk' || st.kind === 'kumanda' ? 'none' : '';
       if (go) window.scrollTo({ top: Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset - 110), behavior: 'smooth' });
     }
     function hashKind(){ return (location.hash || '').toLowerCase().replace(/^#/, ''); }
-    if (ci.k === 'D') window.addEventListener('hashchange', function(){ if (host.isConnected && /^\/(drone|dji-drone)\/?$/.test(location.pathname) && (KINDS[hashKind()] ? hashKind() : '') !== st.kind) { st.q = inp.value = ''; setKind(hashKind(), true); } });
+    if (GRP[ci.k]) window.addEventListener('hashchange', function(){ if (!host.isConnected || !catInfo() || catInfo().k !== ci.k) return; var h = kindOk(ci.k, hashKind()) ? hashKind() : ''; if (h !== st.kind) { st.q = inp.value = ''; setKind(h, true); } });
     /* marka cipleri: sayfa yenilemeden filtrele */
     bar.addEventListener('click', function(e){
       var a = e.target.closest('.bg26-chips a'); if (!a) return;
-      if (ci.k === 'D') {
+      if (GRP[ci.k]) {
         e.preventDefault(); e.stopPropagation(); var kd = a.getAttribute('data-kind') || '';
         st.q = inp.value = ''; setKind(kd, true);
-        try { history.replaceState(history.state, '', '/drone' + (kd ? '#' + kd : '')); } catch (x) {}
+        try { history.replaceState(history.state, '', '/' + c.root + (kd ? '#' + kd : '')); } catch (x) {}
         return;
       }
       var sl = (a.getAttribute('href') || '').replace(/^\//, ''), nb = sl === c.root ? '' : brandOf(sl, c);
@@ -909,7 +959,8 @@
       try { history.replaceState(null, '', '/' + sl); } catch (x) {}
       window.scrollTo({ top: host.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
     }, true);
-    if (ci.k === 'D' && KINDS[hashKind()]) setKind(hashKind()); else draw();
+    if (GRP[ci.k] && kindOk(ci.k, hashKind())) setKind(hashKind());
+    else { draw(); if (GRP[ci.k] && bn) { var one = bar.querySelector('[data-kind=""]'); if (one) one.classList.remove('on'); } }
   }
   /* ---------- v51: arama sayfasi (/search?s=...) ----------
      ikas'in kendi listesi alakasiz siraliydi ("canon r" -> adaptor ve EF lensler), desen adi yazilinca 740 urunu rastgele
