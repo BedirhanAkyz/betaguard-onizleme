@@ -50,6 +50,7 @@
     '.bg27k-c small{font:600 10px/1.2 Manrope,sans-serif;color:#8E8A84;text-align:center}',
     '.bg27k-n{margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#1B1912;border:1px solid #3A3426;color:#E2C285;font:600 11.5px/1.4 Manrope,sans-serif}',
     '.bg27k-w{margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#1A1618;border:1px solid #42302F;color:#E4A9A2;font:600 11.5px/1.4 Manrope,sans-serif}',
+    '.bg27k-i{margin:8px 0 0;color:#A9A59D;font:600 11.5px/1.4 Manrope,sans-serif}',
     '.bg50-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}',
     '.bg50-b button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;min-height:76px;padding:12px 6px 11px;border:1px solid #2A292E;border-radius:12px;background:#141416;color:#F2F0EB;cursor:pointer;transition:border-color .15s,background .15s}',
     '.bg50-b button:hover{border-color:#5A5560}.bg50-b button.on{border-color:#C9A45C;background:#1B1912;color:#E2C285}.bg50-b button:focus-visible{outline:2px solid #E2C285;outline-offset:2px}',
@@ -138,7 +139,7 @@
         var ic = ''; for (var j = 0; j < o[0]; j++) ic += '<i></i>';
         return '<button type="button" data-n="' + o[0] + '" aria-pressed="' + (o[0] === n) + '" class="' + (o[0] === n ? 'on' : '') + '"><span aria-hidden="true">' + ic + '</span><b>' + o[0] + ' batarya</b></button>';
       }).join('') + '</div>' +
-      (n ? '<p class="bg27k-n">Kutudan <b>' + n + ' batarya</b> için kaplama çıkar. Adet fiyatı değiştirmez.</p>' : '<p class="bg27k-w">Kaç bataryan var? Seçtiğin kadar batarya kaplaması gönderiyoruz, fiyat aynı kalır.</p>');
+      (n ? '<p class="bg27k-n">Kutudan <b>' + n + ' batarya</b> için kaplama çıkar. Adet fiyatı değiştirmez.</p>' : '<p class="bg27k-i">Kaç bataryan varsa o kadar kaplama gönderiyoruz. Fiyat değişmez.</p>');
     box.onclick = function(e){
       var b = e.target.closest('button[data-n]'); if (!b) return; e.preventDefault();
       var o = ops.filter(function(x){ return x[0] === +b.getAttribute('data-n'); })[0]; if (o) setSel(sel, o[1]);
@@ -170,7 +171,7 @@
       h += '<p class="bg27k-n">' + K.note +
         (dv && dv.p ? '<br>Toplam <b>' + fmt(dv.p + ex) + '</b> · drone ' + fmt(dv.p) + ' + ek ' + fmt(ex) : '') + '</p>';
     } else if (!cur) {
-      h += '<p class="bg27k-w">Devam etmek için bu seçimi yapman gerekiyor.</p>';
+      /* uyari yalniz secim yapilmadan sepete basilinca (uyar) cikar */
     }
     box.innerHTML = h;
     box.onclick = function(e){
@@ -186,7 +187,7 @@
   function run(){
     var a = api(); if (!a) return;
     var dev = a.cur();
-    var list = nativeSels();
+    var list = nativeSels().sort(function(x, y){ return (x.kind === 'bat') - (y.kind === 'bat'); });   /* batarya hep sonda */
     if (!dev || dev.t !== 'D' || !list.length) { [].forEach.call(document.querySelectorAll('.bg27k'), function(b){ b.remove(); }); window.__bgKumEk = 0; return; }
     css();
     var sig0 = desen() + '|' + list.map(function(x){ return curText(x.sel); }).join('|');
@@ -201,10 +202,12 @@
         box = document.createElement('div'); box.className = 'bg27k'; box.setAttribute('data-kind', x.kind);
         (field.parentElement || field).insertBefore(box, field);
       }
+      var all = document.querySelectorAll('.bg27k'), last = all[all.length - 1];
+      if (x.kind === 'bat' && last !== box) last.parentNode.insertBefore(box, last.nextSibling);
       var sig = sig0 + '|' + i;
       if (box.getAttribute('data-sig') === sig) return;
       box.setAttribute('data-sig', sig);
-      render(box, sel, x.kind, 3 + i);
+      render(box, sel, x.kind, 2 + i);
     });
   }
 
